@@ -458,7 +458,7 @@ function heat(){
  let state=b.out?'Потушено':lava?(Math.abs(b.temp-extra.value)<1?'Равновесие':b.temp>extra.value?'Остывание':'Нагрев'):wet&&old>boiling&&water?'Кипение':Math.abs(b.temp-poolTemp)<1?'Равновесие':b.temp>(wet?poolTemp:20)?'Остывание':'Нагрев';
  if(b.coat>.001&&!b.regime)b.regime='Оболочка '+b.coat.toFixed(2)+' кг';
  if(b.regime&&!b.out)state=b.regime;
- if(b.onIce)state=scene===5?'На стекле':scene===0&&phaseData.aqueous?'На льду':'На корке';
+ if(b.onIce)state=b.thawing?'Проплавляет лёд':scene===5?'На стекле':scene===0&&phaseData.aqueous?'На льду':'На корке';
  if(b.fire){
  b.temp+=Math.max(0,550-b.temp)*dt*2;b.char=Math.min(1,b.char+dt*.43);state='Горение';
  if(rand()<.68*clamp(b.r/b.r0*1.75,.12,1))embers.push({b,x:b.x+(rand()-.5)*b.r,y:b.y-b.r*.6,t:0,r:Math.max(.055,b.r*.6),s:rand()-.5})
@@ -757,7 +757,29 @@ function labStep(){
  for(let q of bubbles){q.y-=dt*q.v;q.x+=Math.sin(time*8+q.y)*dt*.12}
  bubbles=bubbles.filter(q=>q.y>line(q.x)-.2).slice(-200)
 }
+function meltContact(b){
+ let w=W/128,r=b.r*1.14+.035,patch=[],need=0;
+ for(let j=cell(b.x-r);j<=cell(b.x+r);j++){
+ let c=floorCells[j],q=Math.max(0,c.q-phaseData.cp*(bathTemp-phaseData.point));
+ patch.push([c,q]);need+=q*w*34
+ }
+ let capacity=b.m*capacities[b.k],excess=b.temp-Math.max(0,phaseData.point);
+ let energy=Math.min(need,capacity*excess,dt*165*pi*b.r*b.r*excess);
+ if(need<=0||energy<=0)return false;
+ b.temp-=energy/capacity;
+ for(let [c,q] of patch){c.q-=q*energy/need;solvePhase(c)}
+ b.thawing=true;
+ if(b.temp>100)steam(b,.64);
+ if(floorCells[cell(b.x)].cold>=.12)return false;
+ b.through=true;b.thawing=false;b.wet=false;
+ fracturedAt=time;fractureInfo='Лунка во льду · '+Math.round(2*r*100)+' см';
+ $('#fracture').textContent=fractureInfo;wave(b.x,r,.85);
+ return true
+}
 function solid(b){
+ b.thawing=false;
+ if(b.through){if(b.y+b.r> -level-.18)return false;b.through=false}
+
  let i=cell(b.x),a=floorCells[i],glass=scene===5&&a.glass>.12;
  let cover=glass?a.glass:a.cold,top=-level-.12*cover;
  if(glass&&a.owner===b)return false;
@@ -772,7 +794,10 @@ function solid(b){
  let work=E/Math.max(1,max)+dt*Math.max(0,load/Math.max(1,max*.55)-1);
  if(b.vy>.35&&!b.impactShown){b.impactShown=true;$('#impact').textContent=b.vy.toFixed(2)+' м/с · '+Math.round(E)+' Дж'}
  a.damage+=work;
- if(scene===0){let exchange=(b.temp-a.temp)*Math.min(.18,dt*22*pi*b.r*b.r/Math.max(.05,b.m*capacities[b.k]**.7)*11);b.temp-=exchange;deposit(b.x,b.r,exchange*b.m*capacities[b.k])}else if(!glass&&b.temp>0){
+ if(scene===0&&phaseData.aqueous&&b.temp>1&&(b.temp>100||b.vy<.4)&&a.damage<1){
+ if(meltContact(b))return false;
+ if(b.thawing){b.y=-level-.12*a.cold-b.r;b.vy=0;b.vx*=.985;return true}
+ }else if(scene===0&&a.damage<1){let exchange=(b.temp-a.temp)*Math.min(.18,dt*22*pi*b.r*b.r/Math.max(.05,b.m*capacities[b.k]**.7)*11);b.temp-=exchange;deposit(b.x,b.r,exchange*b.m*capacities[b.k])}else if(scene!==0&&!glass&&b.temp>0){
  let lost=Math.min(b.temp,dt*(12+.19*b.temp)),heat=lost*b.m*capacities[b.k];
  a.cold=Math.max(0,a.cold-heat/(mode===1?95000:36000));b.temp-=lost
  }
@@ -786,7 +811,7 @@ function solid(b){
  let spent=Math.min(E,max*Math.max(0,1-priorDamage));
  fracturedAt=time;fractureInfo=(mode===1?'Пробой корки':scene===0&&phaseData.aqueous?'Пробой льда':'Пробой слоя')+' · '+Math.round(spent).toLocaleString('ru')+' Дж';
  $('#fracture').textContent=fractureInfo;
- if(scene===0)breakSheet(b.x,r);else burst(b.x,top,r,mode===1);b.vy=Math.sqrt(Math.max(0,b.vy**2-2*spent/b.m));b.wet=false;
+ if(scene===0){b.through=true;breakSheet(b.x,r);}else burst(b.x,top,r,mode===1);b.vy=Math.sqrt(Math.max(0,b.vy**2-2*spent/b.m));b.wet=false;
  notice(mode===1?'Корка пробита':'Покров проломлен');return false
  }
  if(work>.04)for(let j=Math.max(0,i-5);j<=Math.min(127,i+5);j++)if(j!==i)floorCells[j].damage+=work*.21;
@@ -1040,7 +1065,7 @@ function paintPhase(){
  for(let n=0;n<5;n++)g.lineTo(Math.cos(n*1.26)*p.size,Math.sin(n*1.26)*p.size*.56);
  g.closePath();g.fillStyle=amber?'#bc751ccc':'#a0dcfacd';g.fill();stroke(edge,.015);g.restore()
  }
- for(let b of balls)if(b.onIce||b.coat>.001||b.film){
+ for(let b of balls)if(b.onIce||b.coat>.001||b.film||b.through&&b.y<.65-level){
  g.globalAlpha=b.onIce?1:.8;item(b);g.globalAlpha=1
  }
 }
