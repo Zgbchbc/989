@@ -49,5 +49,11 @@ for(let f of [.17,.5,.75]){
  for(let i=0;i<240;i++)tick();
  check(l.gone,'rag')
 }
+for(let [temp,h] of [[1200,.2],[1200,4],[20,.2]]){
+ select(0);pour(W/2);pour(W/2);step(120);let ball=drop(0,h,temp),contacts=0,prev=false;
+ for(let i=0;i<420;i++){tick();if(ball.onIce&&!prev)contacts++;prev=ball.onIce}
+ console.log(temp,h,contacts,ball.y,fractureInfo,floorCells[64].cold);
+ check(temp===1200?ball.y>1&&contacts<=1&&floorCells[64].cold<.12:ball.onIce,'ice penetration')
+}
 console.log('Assertions:',count)`;
 vm.runInNewContext([mock, program, checks].join('\n'), {console,performance});
