@@ -18,7 +18,7 @@ nav button{padding:9px 13px;font-size:13px}#tools{display:flex;gap:6px;grid-colu
 <header><strong><i data-i="0"></i>Flux<span>Lab</span></strong>
 <nav><button data-i="1">Жидкости</button><button data-i="2">Лава</button><button data-i="3">Ткань</button><button>Кислота</button><button>Батут</button><button>Песок</button><button>Гель</button></nav>
 <div class="row"><button id="help" data-i="4" title="Управление"></button><button data-i="5" id="full" title="На весь экран"></button></div></header>
-<main><article><canvas id="scene"></canvas><div id="info"><em id="statusText"></em><br>Удар при сбросе<br><span id="impact">— м/с · — Дж</span><br><span id="thermal"></span><br><span id="steamStats"></span><span id="phase"></span><span id="fracture" style="font:11px system-ui;color:#c1deed"></span></div>
+<main><article><canvas id="scene"></canvas><div id="info"><em id="statusText"></em><br>Удар при сбросе<br><span id="impact">— м/с · — Дж</span><br><span id="thermal"></span><br><span id="steamStats"></span><span id="fuelLeft" style="display:block;color:#ffbe87;font:12px system-ui"></span><span id="phase"></span><span id="fracture" style="font:11px system-ui;color:#c1deed"></span></div>
 <div id="hint">Перетащите предмет и отпустите или нажмите на сцену</div>
 <footer><section><button id="pause" title="Пауза"></button><button id="step" title="Один кадр" data-i="8"></button><button id="reset" title="Очистить сцену" data-i="9"></button><button id="speed" title="Скорость симуляции">1×</button></section></footer></article>
 <aside><div id="tools"><button id="nozzle">❄ Жидкий азот</button><button id="dose">Вылить порцию</button></div><p id="desc" hidden></p><select aria-label="Жидкость" id="fluid"></select>
@@ -34,7 +34,7 @@ nav button{padding:9px 13px;font-size:13px}#tools{display:flex;gap:6px;grid-colu
 <label><span id="medium"></span><b></b><input type="range" min="0" max="100"></label>
 <label hidden id="extra"><span id="extraName"></span><b></b><input type="range" min="700" max="1700" step="10" value="1150"></label>
 <button id="drop" data-i="10">Сбросить предмет</button></aside></main>
-<dialog id="guide"><h2>Как экспериментировать</h2>Для сравнения жидкостей задайте температуру ванны и сбросьте один и тот же охлаждённый шар. Кнопки −180 °C и 900 °C меняют температуру следующего предмета. Смена температуры ванны, солёности и типа песка начинает новый опыт. Показания на поверхности относятся к наиболее охлаждённому участку. Оболочка на предмете показана с увеличением. Для мёда принят условный переход около −47 °C. Реальное значение зависит от влажности. В песке попробуйте готовый опыт и дождитесь охлаждения расплава.<p>«Вылить порцию» охлаждает место следующего сброса. Для точного нанесения включите «Жидкий азот», нажмите на сцену и ведите по ней. Повторное нажатие кнопки выключает инструмент. Толстый слой выдерживает больше ударов. В режиме ткани охлаждается выбранный слой. Смена среды очищает сцену. Реакции и прочность условны, время ускорено.<p>Выберите жидкость, форму и материал в списках. В режиме ткани кнопка «+ Слой» добавляет нижнее полотно. Выберите номер, затем задайте ткань и параметры этого слоя. Изменение состава слоёв сбрасывает сцену.<p>Для полного отрыва ткани потяните сначала левый край, затем правый. Кнопка ↺ восстанавливает все слои. Высота сброса до 30 м. Для высоких падений над сценой показывается текущая высота.<p>Нажмите над поверхностью для сброса. Потяните предмет и отпустите в движении для броска. Можно вытянуть его обратно. Проведите по жидкости для волны или потяните ткань.<p>Материал, форма и размер задают массу по плотности. Ползунком можно изменить её вручную для следующего предмета. Высота измеряется от нижней точки до спокойной поверхности.</p>После удара слева видны скорость и кинетическая энергия. Пробел включает паузу, стрелка вниз сбрасывает шар. Пунктир отмечает следующий сброс. На сцене помещается до 40 предметов, затем самый старый исчезнет. Расчёт приближённый, без сопротивления воздуха. Температура задаётся для следующего предмета. У дерева и пробки есть кнопка «Поджечь». В воде горячие предметы остывают и вызывают местное кипение. Расчёт испарения приблизительный. Нагрев ускорен. Светлый контур показывает шар под коркой лавы. В режиме лавы алюминий плавится при 660 °C, сталь при 1450 °C. Это условные пороги модели. Повысив температуру выше обычной для лавы, можно расплавить сталь. Натяжение и прочность ткани регулируются отдельно.<p><button onclick="guide.close()">Понятно</button></p></dialog>
+<dialog id="guide"><h2>Как экспериментировать</h2>Для сравнения жидкостей задайте температуру ванны и сбросьте один и тот же охлаждённый шар. Кнопки −180 °C и 900 °C меняют температуру следующего предмета. Смена температуры ванны, солёности и типа песка начинает новый опыт. Показания на поверхности относятся к наиболее охлаждённому участку. Оболочка на предмете показана с увеличением. Для мёда принят условный переход около −47 °C. Реальное значение зависит от влажности. В песке попробуйте готовый опыт и дождитесь охлаждения расплава.<p>«Вылить порцию» охлаждает место следующего сброса. Для точного нанесения включите «Жидкий азот», нажмите на сцену и ведите по ней. Повторное нажатие кнопки выключает инструмент. Толстый слой выдерживает больше ударов. В режиме ткани охлаждается выбранный слой. Смена среды очищает сцену. Реакции и прочность условны, время ускорено.<p>Выберите жидкость, форму и материал в списках. В режиме ткани кнопка «+ Слой» добавляет нижнее полотно. Выберите номер, затем задайте ткань и параметры этого слоя. Изменение состава слоёв сбрасывает сцену.<p>После первого разрыва концы ткани падают. Чтобы снять полотно целиком, потяните оставшуюся часть у противоположного крепления. Кнопка ↺ восстанавливает все слои. Высота сброса до 30 м. Для высоких падений над сценой показывается текущая высота.<p>Нажмите над поверхностью для сброса. Потяните предмет и отпустите в движении для броска. Можно вытянуть его обратно. Проведите по жидкости для волны или потяните ткань.<p>Материал, форма и размер задают массу по плотности. Ползунком можно изменить её вручную для следующего предмета. Высота измеряется от нижней точки до спокойной поверхности.</p>После удара слева видны скорость и кинетическая энергия. Пробел включает паузу, стрелка вниз сбрасывает шар. Пунктир отмечает следующий сброс. На сцене помещается до 40 предметов, затем самый старый исчезнет. Расчёт приближённый, без сопротивления воздуха. Температура задаётся для следующего предмета. У дерева и пробки есть кнопка «Поджечь». В воде горячие предметы остывают и вызывают местное кипение. Расчёт испарения приблизительный. Нагрев ускорен. Светлый контур показывает шар под коркой лавы. В режиме лавы алюминий плавится при 660 °C, сталь при 1450 °C. Это условные пороги модели. Повысив температуру выше обычной для лавы, можно расплавить сталь. Натяжение и прочность ткани регулируются отдельно.<p><button onclick="guide.close()">Понятно</button></p></dialog>
 <script>
 const $=s=>document.querySelector(s),icons=[
 'M2 7Q5 3 12 6T22 5M2 13Q5 9 12 12T22 11M2 19Q5 15 12 18T22 17',
@@ -62,7 +62,7 @@ const shapes=['Шар','Куб','Цилиндр','Конус','Кольцо','П
 let saltPct=15,bathTemp=20,drySand=false,cracks=[],icePieces=[],glassPatches=[],depthField,phaseData;let mist=[],poolTemp=20,evaporated=0;let shape=0,liquid=0,layers=[],current=0,ripples=[];
 function menu(id,arr){$(id).innerHTML=arr.map((a,i)=>'<option value="'+i+'">'+(typeof a==='string'?a:a[0])+'</option>').join('');$(id).value='0'}
 menu('#form',shapes);menu('#stuff',mats);menu('#fluid',fluids);menu('#weave',fabrics);
-function layer(k){return {k,burn:new Float32Array(65),heat:new Float32Array(65),lit:new Uint8Array(65),frost:new Float32Array(65),strength:fabrics[k][1],tension:fabrics[k][2],h:new Float32Array(65),s:new Float32Array(65),cuts:new Set(),reach:Float32Array.from({length:65},(_,i)=>i/64),wear:new Float32Array(65),loose:new Uint8Array(65),gone:false}}
+function layer(k){return {k,oldX:new Float32Array(65),oldY:new Float32Array(65),vx:new Float32Array(65),burn:new Float32Array(65),heat:new Float32Array(65),lit:new Uint8Array(65),frost:new Float32Array(65),strength:fabrics[k][1],tension:fabrics[k][2],h:new Float32Array(65),s:new Float32Array(65),cuts:new Set(),reach:Float32Array.from({length:65},(_,i)=>i/64),wear:new Float32Array(65),loose:new Uint8Array(65),gone:false}}
 layers=[layer(0)];
 function clothUI(){
  let l=layers[current];$('#weave').value=l.k;extra.value=l.strength;vis.value=l.tension;
@@ -100,7 +100,7 @@ function labels(){
 document.querySelectorAll('input').forEach(e=>e.oninput=e===diam?autoMass:()=>{if(mode===2){layers[current].strength=+extra.value;layers[current].tension=+vis.value}labels()});
 function clearScene(){
  resetLab();
- layers=layers.map(l=>({...layer(l.k),strength:l.strength,tension:l.tension}));splashes=[];mist=[];evaporated=0;poolTemp=scene===0?bathTemp:20;$('#steamStats').textContent="";ripples=[];torn=-1;embers=[];$('#thermal').textContent='';$('#hint').hidden=false;balls=[];spray=[];grab=null;level=0;aim=.5;u=new Float64Array(N+1);v=u.slice();rope=Array.from({length:61},(_,i)=>({x:i*W/60,y:0,px:i*W/60,py:0}));$('#impact').textContent='— м/с · — Дж'
+ layers=layers.map(l=>({...layer(l.k),strength:l.strength,tension:l.tension}));splashes=[];mist=[];evaporated=0;poolTemp=scene===0?bathTemp:20;$('#steamStats').textContent='';$('#fuelLeft').textContent='';ripples=[];torn=-1;embers=[];$('#thermal').textContent='';$('#hint').hidden=false;balls=[];spray=[];grab=null;level=0;aim=.5;u=new Float64Array(N+1);v=u.slice();rope=Array.from({length:61},(_,i)=>({x:i*W/60,y:0,px:i*W/60,py:0}));$('#impact').textContent='— м/с · — Дж'
 }
 function resize(){let prev=W,old=u,vel=v;let d=Math.min(devicePixelRatio,2);S=c.clientHeight/12;W=c.clientWidth/S;H=12;Y=7.6;N=Math.min(480,Math.ceil(c.clientWidth/3));c.width=c.clientWidth*d;c.height=c.clientHeight*d;g.setTransform(S*d,0,0,S*d,0,Y*S*d);
  if(!prev){clearScene();return}
@@ -181,7 +181,8 @@ function tearLayer(l,index){
  for(let k=0;k<=64;k++){
  if(l.gone||(k>left&&k<=right)){l.loose[k]=1;l.s[k]=Math.max(.18,l.s[k])}
  }
- l.s[i]+=.65;l.s[i+1]+=1.05;
+ l.s[i]=Math.max(.7,l.s[i]);l.s[i+1]=Math.max(.7,l.s[i+1]);
+ l.vx[i]=-.6;l.vx[i+1]=.6;
  if(grab?.p?.l===l)grab=null;
  $('#thermal').textContent=(l.gone?'Полотно оторвано':'Разрывов: '+l.cuts.size)+' · слой '+(layers.indexOf(l)+1)+' / '+layers.length
 }
@@ -198,12 +199,62 @@ function pullCloth(){
  let l=p.l,i=p.i,t=l.tension/100,y=base(layers.indexOf(l));
  let d=Math.hypot(grab.x-p.x,grab.y-p.y);
  if(d>(.32+l.strength*.038-t*.26)*(1-.82*l.frost[i])*(1-.5*l.wear[i]))tearLayer(l,i);
- else{l.h[i]=clamp(p.h+grab.y-p.y,-4,3);l.s[i]=0}
+ else if(!l.cuts.size){l.h[i]=clamp(p.h+grab.y-p.y,-4,3);l.s[i]=0}
+}
+
+function fallingCloth(l,j){
+ const x=l.reach,h=l.h,s=l.s,vx=l.vx,hold=grab?.p?.l===l?grab.p.i:-1;
+ let rest=W/64*(1.025-.06*l.tension/100);
+ const fixed=i=>i===hold||(!l.gone&&(i===0||i===64));
+ for(let i=0;i<65;i++){
+ l.oldX[i]=x[i];l.oldY[i]=h[i];
+ if(fixed(i))continue;
+ s[i]=Math.min(16,s[i]*.996+dt*grav.value/10);
+ x[i]+=dt*vx[i]*.993/W;h[i]+=s[i]*dt
+ }
+ if(hold>=0){x[hold]=clamp(grab.x/W,0,1);h[hold]=clamp(grab.y-base(j),-5,4)}
+ for(let it=0;it<14;it++){
+ for(let m=0;m<64;m++){
+ let i=it%2?63-m:m,k=i+1;
+ if(l.cuts.has(i)||l.burn[i]>=1)continue;
+ let dx=W*(x[k]-x[i]),dy=h[k]-h[i],dist=Math.hypot(dx,dy);
+ if(dist<1e-6)continue;
+ let f=(dist-rest)/dist;
+ let a=fixed(i)?0:fixed(k)?1:.5,b=fixed(k)?0:fixed(i)?1:.5;
+ x[i]+=dx*a*f/W;h[i]+=dy*a*f;
+ x[k]-=dx*b*f/W;h[k]-=dy*b*f
+ }
+ for(let i=1;i<64;i++)x[i]=clamp(x[i],.001,.999)
+ }
+ for(let i=0;i<65;i++){
+ if(fixed(i)){s[i]=vx[i]=0;continue}
+ vx[i]=clamp((x[i]-l.oldX[i])*W/dt,-12,12);
+ s[i]=clamp((h[i]-l.oldY[i])/dt,-14,16);
+ if(l.loose[i]&&h[i]>8){h[i]=8;s[i]=vx[i]=0}
+ }
+ if(l.gone)return;
+ for(let b of balls){
+ if(b===grab?.b||b.passed>j||b.gone)continue;
+ let best=b.r+.035,index=-1,nx=0,ny=0;
+ for(let i=1;i<64;i++){
+ if(l.loose[i]||l.burn[i]>=1)continue;
+ let dx=b.x-W*x[i],dy=b.y-base(j)-h[i],d=Math.hypot(dx,dy);
+ if(d<best&&d>.0001){best=d;index=i;nx=dx/d;ny=dy/d}
+ }
+ if(index<0)continue;
+ let i=index,relative=(b.vx-vx[i])*nx+(b.vy-s[i])*ny;
+ if(relative>=0)continue;
+ let impulse=clamp(-relative,0,9),weight=b.m/(b.m+1.6);
+ vx[i]-=nx*impulse*weight;s[i]-=ny*impulse*weight;
+ b.vx+=nx*impulse*(1-weight);b.vy+=ny*impulse*(1-weight);
+ if(.5*b.m*relative*relative>(600+l.strength**2*9)*(1-.85*l.frost[i]))tearLayer(l,i)
+ }
 }
 function fabric(){
  pullCloth();
  for(let j=0;j<layers.length;j++){
  let l=layers[j],h=l.h,s=l.s,t=l.tension/100,y=base(j),torn=l.cuts.size>0;
+ if(torn){fallingCloth(l,j);continue}
  let limit=j===layers.length-1?Math.min(2.4,4.14-y):spacing()*.78;
  let left=torn?Math.min(...l.cuts):-1,right=torn?Math.max(...l.cuts):65;
  for(let i=0;i<=64;i++){
@@ -213,12 +264,6 @@ function fabric(){
  if(!i||i===64)continue;
  let a=l.cuts.has(i-1)?h[i]:h[i-1],b=l.cuts.has(i)?h[i]:h[i+1];
  let sag=Math.sin(i*pi/64)*Math.min(.37*(1-t)+.025,limit*.34);
- if(torn){
- let side=i<=left?-1:1,dist=side<0?left-i:i-right-1;
- let recoil=Math.exp(-dist/7)*Math.min(.095,side<0?i/150:(64-i)/150);
- l.reach[i]+=(i/64+side*recoil-l.reach[i])*.066;
- sag+=Math.exp(-dist/8)*Math.min(1.65,limit)
- }
  let elasticity=1+.8*l.frost[i];
  s[i]+=((a+b-2*h[i])*(660+2400*t)*elasticity+(sag-h[i])*(22+70*t)*elasticity)*dt;
  s[i]*=scene===4?.986:.976
@@ -248,7 +293,7 @@ function fabric(){
  }
  let impact=b.vy,compression=clamp(b.m/(b.m+100),.04,1)*(1-.66*l.frost[point]);
  if(impact>.75)for(let k=Math.max(1,i-7);k<=Math.min(63,i+7);k++){
- if((k<=left)!==(i<=left)||l.loose[k])continue;
+ if(l.loose[k])continue;
  s[k]+=Math.min(10,impact)*compression*Math.exp(-((k-point)**2)/(scene===4?24:7))
  }
  let push=Math.min(Math.max(0,limit-h[point]),gap*compression);
@@ -263,6 +308,14 @@ function nearest(x,y){
  let p,dist=layers.length===1?1.12:Math.max(.10,spacing()*.63);
  layers.forEach((l,j)=>{
  if(l.gone)return;
+ if(l.cuts.size){
+ for(let k=1;k<64;k++){
+ if(l.loose[k]||l.burn[k]>=1)continue;
+ let d=Math.hypot(l.reach[k]*W-x,l.h[k]+base(j)-y);
+ if(d<Math.min(dist,Math.max(.62,.85*W/32))){dist=d;p={i:k,l,x,y,h:l.h[k]}}
+ }
+ return
+ }
  let touch=clothContact(l,x);if(!touch)return;
  let i=clamp(touch.i+Math.round(touch.f),1,63),d=Math.abs(y-base(j)-touch.height);
  if(d<dist){dist=d;p={i,l,x,y,h:l.h[i]}}
@@ -349,7 +402,7 @@ function steam(b,intensity){
  if(rand()<intensity&&b.y>y)mist.push({x,y:b.y,t:0,r:.02+rand()*.05,v:2.7+rand(),d:rand()-.5,bubble:true})
 }
 function heat(){
- let msg='',water=scene===0&&[0,1,4,7].includes(liquid),boiling=liquid===7?105:100;
+ let fuelMsg='',msg='',water=scene===0&&[0,1,4,7].includes(liquid),boiling=liquid===7?105:100;
  for(let b of balls){
  let contact=mode===2||b.onIce?0:clamp((b.y+b.r-line(b.x))/(2*b.r),0,1);
  let lava=mode===1&&contact>0,wet=!mode&&contact>0;
@@ -385,8 +438,8 @@ function heat(){
  if(b.regime&&!b.out)state=b.regime;
  if(b.onIce)state=scene===5?'На стекле':scene===0&&phaseData.aqueous?'На льду':'На корке';
  if(b.fire){
- b.temp+=Math.max(0,550-b.temp)*dt*2;b.char=Math.min(1,b.char+dt*1.35);state='Горение';
- if(rand()<.68)embers.push({b,x:b.x+(rand()-.5)*b.r,y:b.y-b.r*.6,t:0,r:Math.max(.055,b.r*.6),s:rand()-.5})
+ b.temp+=Math.max(0,550-b.temp)*dt*2;b.char=Math.min(1,b.char+dt*.43);state='Горение';
+ if(rand()<.68*clamp(b.r/b.r0*1.75,.12,1))embers.push({b,x:b.x+(rand()-.5)*b.r,y:b.y-b.r*.6,t:0,r:Math.max(.055,b.r*.6),s:rand()-.5})
  }
  if(!fuel&&b.temp>limit){
  let excess=(b.temp-limit)*capacities[b.k];
@@ -396,14 +449,20 @@ function heat(){
  if(b.fire||(!fuel&&b.melt>0)){
  if(!b.fire)state='Плавление';
  let melt=b.fire?.038:b.k===6&&!lava?(wet?.006:.00055):.026;
- if(b.fire)b.r-=dt*melt*Math.min(2,1+(b.temp-limit)/500);
+ if(b.fire){
+ let rate=({1:.014,7:.021,24:.016,3:.018,14:.027}[b.k]||.014);
+ let air=scene===5?clamp((line(b.x)-b.y+b.r)/(2*b.r),.06,1):1;
+ b.r-=dt*rate*air*clamp((b.temp+100)/650,.55,2.4)*(1-.18*b.char);
+ }
  else{let lost=Math.min(.99,b.melt);b.r*=Math.cbrt(1-lost);b.melt=0}
  if(!b.fire&&b.k===6&&!lava)b.temp=Math.max(0,b.temp-14*dt);
  b.m=b.m0*(Math.max(0,b.r)/b.r0)**3
  }
  if(b.r<.018){b.gone=true;state=scene===3?'Растворено':fuel?'Сгорело':'Расплавлено';if(grab?.b===b)grab=null}
+ if(b.fire||b.out)fuelMsg=mats[b.k][0]+' · '+(b.gone?'Сгорело':b.out?'Потушено':'Осталось '+Math.max(.1,b.m).toFixed(1)+' кг · '+Math.ceil(100*b.m/b.m0)+' %');
  if((b.temp>21||b.temp<19||b.out||lava||b.gone||wet||b.onIce)&&mode!==2)msg=mats[b.k][0]+' · '+Math.round(b.temp)+' °C · '+state
  }
+ if($('#fuelLeft').textContent!==fuelMsg)$('#fuelLeft').textContent=fuelMsg;
  balls=balls.filter(b=>!b.gone);
  if(msg&&$('#thermal').textContent!==msg)$('#thermal').textContent=msg;
  if(evaporated>0)$('#steamStats').textContent='Испарилось ≈ '+evaporated.toFixed(2)+' кг';
@@ -423,6 +482,12 @@ function item(b){
  if(b.char>0)g.filter='brightness('+Math.max(.11,1-b.char)+')';
  object(b.x,b.y,b.r,b.k,b.f);
  if(b.char>0)g.filter='none';
+ if(b.fire){
+ for(let i=0;i<9;i++){
+ let x=b.x+b.r*Math.sin(i*12.3)*.65,y=b.y+b.r*Math.cos(i*11.4)*.69;
+ dot(x,y,b.r*(.03+.032*randFixed(i)),'#ff7728')
+ }
+ }
  if(b.coat>.001||b.film){
  let r=b.r+(b.film?.035:Math.min(.2,2*shellWidth(b)));
  g.beginPath();g.arc(b.x,b.y,r,0,7);stroke(b.film?'#fff5ce':'#c6f7ff',b.film?.018:Math.min(.14,.02+shellWidth(b)*2));
@@ -563,8 +628,9 @@ function sheets(){
  let l=layers[j],hue=fabrics[l.k][3],depth=layers.length===1?1.06:Math.min(.6,spacing()*.41),rows=layers.length<5?12:4;
  function node(i,z){
  let f=l.reach[i];
- let x=(f-.5)*(1+.12*z*depth)+.5;
- let y=base(j)+l.h[i]*(1-.18*z*z)+depth*z+.06*depth*Math.sin(i*.65+z*4+l.k);
+ let x=(f-.5)*(1+.10*z*depth)+.5;
+ if(l.cuts.size)x=f+(f<.5?1:-1)*depth*(.6+.5*z+.055*Math.sin(i*.72+z*2))/W;
+ let y=base(j)+l.h[i]*(1-.06*z*z)+depth*z*(l.cuts.size?.32:1)+.06*depth*Math.sin(i*.65+z*4+l.k);
  if(l.loose[i])y+=.24*Math.sin(i*.32+l.h[i]*2+z);
  return [x*W,y]
  }
@@ -590,7 +656,7 @@ function sheets(){
  for(let side of [0,W]){path(side,0,side,4.4,'#626f8c',.28);dot(side,0,.26,'#ff8366')}
  for(let z of [-.8,.85])for(let i=1;i<63;i++)if(!l.cuts.has(i))path(...node(i,z),...node(i+1,z),'#ff8366',.033);
  }
- for(let x of [0,W])dot(x,base(j),.073,'#fff')
+ if(!l.gone)for(let x of [0,W])dot(x,base(j),.073,'#fff')
  }
 }
 
@@ -1006,7 +1072,7 @@ function burnCloth(){
  }
  for(let i=0;i<65;i++){
  if(l.loose[i]||l.burn[i]>=1||l.k===19)continue;
- let fire=(l.lit[i-1]||0)+(l.lit[i+1]||0);
+ let fire=(l.cuts.has(i-1)?0:l.lit[i-1]||0)+(l.cuts.has(i)?0:l.lit[i+1]||0);
  l.heat[i]=Math.max(0,l.heat[i]+dt*(fire*(wool?.42:synthetic?.85:2.6)-.48*l.heat[i]-l.frost[i]*5));
  if(l.frost[i]>.14){l.lit[i]=0;continue}
  if(l.heat[i]>(wool?1.55:synthetic?.64:1))l.lit[i]=1;
