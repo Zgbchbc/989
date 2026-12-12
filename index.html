@@ -7,7 +7,7 @@ main{display:grid;grid-template-columns:1fr 315px;height:calc(100dvh - 76px);min
 @media(max-width:850px){header{height:60px}strong{font-size:18px}nav button{padding:9px}main{height:calc(100dvh - 60px);grid-template-columns:1fr 276px}aside{margin:8px;padding:12px}.row button{padding:6px}}
 @media(max-width:700px){header{height:96px;align-items:start;padding-top:7px}nav{top:46px;width:95%}nav button{flex:1;padding:6px;font-size:13px}main{display:block;height:auto}article{height:51dvh;min-height:315px}aside{margin:8px 12px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}aside h2,hr{display:none}.items,#drop{grid-column:span 2}.items button{flex-direction:column;padding:4px}.items canvas{width:27px;height:27px}label{margin:0;font-size:12px}b{font-size:11px}footer{bottom:9px}#hint{bottom:65px;font-size:11px}#info{top:8px;font-size:10px}#info span{font-size:11px}}
 
-select{background:#1b2739;border:1px solid #33425a;color:white;font:inherit;padding:9px 6px;border-radius:8px;width:100%;min-width:0}#cloth,#fluid,.pair{grid-column:1/-1;margin-bottom:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.items{display:none}#fire{background:#562c21;color:#ffbe87;padding:5px 10px;font-size:12px}#tempRow{display:flex;align-items:center;justify-content:space-between;margin:9px 0;gap:6px;grid-column:1/-1}#tempRow label{margin:0;flex:1}#tempRow input{accent-color:#ff935a}#steamStats{color:#ade7ff}#thermal{font-size:12px}#info{z-index:2;text-shadow:0 1px 3px #000}aside{max-height:calc(100dvh - 106px);overflow:auto;scrollbar-width:thin;padding:15px}aside label{margin:12px 0}#pile{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}#pile button{font-size:11px;width:22px;padding:4px;border:1px solid;border-radius:6px}#cloth .row{justify-content:space-between;font-size:12px;margin-bottom:6px}#cloth .row button{background:#263449;padding:6px 10px}button:disabled{opacity:.35}#drop{position:sticky;bottom:0}#hint{padding:0 10px}
+select{background:#1b2739;border:1px solid #33425a;color:white;font:inherit;padding:9px 6px;border-radius:8px;width:100%;min-width:0}#cloth,#fluid,.pair{grid-column:1/-1;margin-bottom:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.items{display:none}#fire{background:#562c21;color:#ffbe87;padding:5px 10px;font-size:12px}#tempRow{display:flex;align-items:center;justify-content:space-between;margin:9px 0;gap:6px;grid-column:1/-1}#tempRow label{margin:0;flex:1}#tempRow input{accent-color:#ff935a}#steamStats{color:#ade7ff}#thermal{font-size:12px}#info{z-index:2;text-shadow:0 1px 3px #000}aside{max-height:calc(100dvh - 106px);overflow:auto;scrollbar-width:thin;padding:15px}aside label{margin:12px 0}#pile{max-height:88px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}#pile button{font-size:11px;width:28px;padding:4px;border:1px solid;border-radius:6px}#cloth .row{justify-content:space-between;font-size:12px;margin-bottom:6px}#cloth .row button{background:#263449;padding:6px 10px}button:disabled{opacity:.35}#drop{position:sticky;bottom:0}#hint{padding:0 10px}
 @media(max-width:700px){aside{max-height:none;overflow:visible;gap:10px 14px}aside label,.pair,#fluid,#cloth{margin:0}#drop{position:static}}
 
 nav button{padding:9px 13px;font-size:13px}#tools{display:flex;gap:6px;grid-column:1/-1;margin-bottom:10px}#tools button{padding:9px 5px;font-size:12px;flex:1;background:#202e40}#tools .on{background:#1b485f;color:#b3f6ff}#nozzle{color:#8adfff}#phase{display:block;color:#a6f1ff;max-width:48vw;font-size:12px;line-height:1.3}#desc{grid-column:1/-1;font-size:12px;line-height:1.45;margin:0 0 10px}#info{line-height:1.55}#hint{pointer-events:none}
@@ -24,7 +24,7 @@ nav button{padding:9px 13px;font-size:13px}#tools{display:flex;gap:6px;grid-colu
 <aside><div id="tools"><button id="nozzle">❄ Жидкий азот</button><button id="dose">Вылить порцию</button></div><p id="desc" hidden></p><select aria-label="Жидкость" id="fluid"></select>
 <div id="conditions"><div class="pair"><select id="bath" aria-label="Начальная температура жидкости"><option value="20">Ванна +20 °C</option><option value="2">Ванна +2 °C</option><option value="45">Ванна +45 °C</option><option value="80">Ванна +80 °C</option></select><select id="salt" aria-label="Массовая доля соли"><option value="5">Соль 5 %</option><option value="10">Соль 10 %</option><option value="15" selected>Соль 15 %</option><option value="20">Соль 20 %</option><option value="23">Соль 23 %</option></select><button id="freeze">❄ −180 °C</button><button id="hot">♨ 900 °C</button></div><div id="reading"></div></div>
 <div id="sandMenu" hidden><select id="sand" aria-label="Вид песка"><option value="wet">Зыбучий песок</option><option value="dry">Сухой кварцевый песок</option></select><button id="glassDemo">Опыт с вольфрамом · 2600 °C</button></div>
-<div id="cloth" hidden><div class="row">Слои <span id="count"></span><button id="add">+ Слой</button><button id="remove">Убрать</button></div><div id="pile"></div><select aria-label="Вид ткани" id="weave"></select></div>
+<div id="cloth" hidden><div class="row">Слои <span id="count"></span><button id="add">+ Слой</button><button id="remove">Убрать</button></div><div id="batch" class="row"><button id="ten">+10</button><button id="hundred">До 100</button><button id="single">Один слой</button></div><div id="pile"></div><select aria-label="Вид ткани" id="weave"></select></div>
 <div class="pair"><select id="form" aria-label="Форма"></select><select id="stuff" aria-label="Материал"></select></div><div class="items"></div>
 <label>Размер<b></b><input type="range" min="10" max="90" value="44"></label>
 <label>Масса<b></b><input type="range" min="0.01" max="15000" step="0.01"></label>
@@ -34,7 +34,7 @@ nav button{padding:9px 13px;font-size:13px}#tools{display:flex;gap:6px;grid-colu
 <label><span id="medium"></span><b></b><input type="range" min="0" max="100"></label>
 <label hidden id="extra"><span id="extraName"></span><b></b><input type="range" min="700" max="1700" step="10" value="1150"></label>
 <button id="drop" data-i="10">Сбросить предмет</button></aside></main>
-<dialog id="guide"><h2>Как экспериментировать</h2>Для сравнения жидкостей задайте температуру ванны и сбросьте один и тот же охлаждённый шар. Кнопки −180 °C и 900 °C меняют температуру следующего предмета. Смена температуры ванны, солёности и типа песка начинает новый опыт. Показания на поверхности относятся к наиболее охлаждённому участку. Оболочка на предмете показана с увеличением. Для мёда принят условный переход около −47 °C. Реальное значение зависит от влажности. В песке попробуйте готовый опыт и дождитесь охлаждения расплава.<p>«Вылить порцию» охлаждает место следующего сброса. Для точного нанесения включите «Жидкий азот», нажмите на сцену и ведите по ней. Повторное нажатие кнопки выключает инструмент. Толстый слой выдерживает больше ударов. В режиме ткани охлаждается выбранный слой. Смена среды очищает сцену. Реакции и прочность условны, время ускорено.<p>Выберите жидкость, форму и материал в списках. В режиме ткани кнопка «+ Слой» добавляет нижнее полотно. Выберите номер, затем задайте ткань и параметры этого слоя. Изменение состава слоёв сбрасывает сцену.<p>После первого разрыва концы ткани падают. Чтобы снять полотно целиком, потяните оставшуюся часть у противоположного крепления. Кнопка ↺ восстанавливает все слои. Высота сброса до 30 м. Для высоких падений над сценой показывается текущая высота.<p>Нажмите над поверхностью для сброса. Потяните предмет и отпустите в движении для броска. Можно вытянуть его обратно. Проведите по жидкости для волны или потяните ткань.<p>Материал, форма и размер задают массу по плотности. Ползунком можно изменить её вручную для следующего предмета. Высота измеряется от нижней точки до спокойной поверхности.</p>После удара слева видны скорость и кинетическая энергия. Пробел включает паузу, стрелка вниз сбрасывает шар. Пунктир отмечает следующий сброс. На сцене помещается до 40 предметов, затем самый старый исчезнет. Расчёт приближённый, без сопротивления воздуха. Температура задаётся для следующего предмета. У дерева и пробки есть кнопка «Поджечь». В воде горячие предметы остывают и вызывают местное кипение. Расчёт испарения приблизительный. Нагрев ускорен. Светлый контур показывает шар под коркой лавы. В режиме лавы алюминий плавится при 660 °C, сталь при 1450 °C. Это условные пороги модели. Повысив температуру выше обычной для лавы, можно расплавить сталь. Натяжение и прочность ткани регулируются отдельно.<p><button onclick="guide.close()">Понятно</button></p></dialog>
+<dialog id="guide"><h2>Как экспериментировать</h2>В режиме ткани можно добавить до 100 слоёв. Тяните шар вниз через полотно или задайте отрицательную высоту для продавливания. Для сравнения жидкостей задайте температуру ванны и сбросьте один и тот же охлаждённый шар. Кнопки −180 °C и 900 °C меняют температуру следующего предмета. Смена температуры ванны, солёности и типа песка начинает новый опыт. Показания на поверхности относятся к наиболее охлаждённому участку. Оболочка на предмете показана с увеличением. Для мёда принят условный переход около −47 °C. Реальное значение зависит от влажности. В песке попробуйте готовый опыт и дождитесь охлаждения расплава.<p>«Вылить порцию» охлаждает место следующего сброса. Для точного нанесения включите «Жидкий азот», нажмите на сцену и ведите по ней. Повторное нажатие кнопки выключает инструмент. Толстый слой выдерживает больше ударов. Азот постепенно проникает через слои сверху вниз. Через разрывы струя проходит свободно. Смена среды очищает сцену. Реакции и прочность условны, время ускорено.<p>Выберите жидкость, форму и материал в списках. В режиме ткани кнопка «+ Слой» добавляет нижнее полотно. Выберите номер, затем задайте ткань и параметры этого слоя. Изменение состава слоёв сбрасывает сцену.<p>После первого разрыва концы ткани падают. Чтобы снять полотно целиком, потяните оставшуюся часть у противоположного крепления. Кнопка ↺ восстанавливает все слои. Высота сброса до 30 м. Для высоких падений над сценой показывается текущая высота.<p>Нажмите над поверхностью для сброса. Потяните предмет и отпустите в движении для броска. Можно вытянуть его обратно. Проведите по жидкости для волны или потяните ткань.<p>Материал, форма и размер задают массу по плотности. Ползунком можно изменить её вручную для следующего предмета. Высота измеряется от нижней точки до спокойной поверхности.</p>После удара слева видны скорость и кинетическая энергия. Пробел включает паузу, стрелка вниз сбрасывает шар. Пунктир отмечает следующий сброс. На сцене помещается до 40 предметов, затем самый старый исчезнет. Расчёт приближённый, без сопротивления воздуха. Температура задаётся для следующего предмета. У дерева и пробки есть кнопка «Поджечь». В воде горячие предметы остывают и вызывают местное кипение. Расчёт испарения приблизительный. Нагрев ускорен. Светлый контур показывает шар под коркой лавы. В режиме лавы алюминий плавится при 660 °C, сталь при 1450 °C. Это условные пороги модели. Повысив температуру выше обычной для лавы, можно расплавить сталь. Натяжение и прочность ткани регулируются отдельно.<p><button onclick="guide.close()">Понятно</button></p></dialog>
 <script>
 const $=s=>document.querySelector(s),icons=[
 'M2 7Q5 3 12 6T22 5M2 13Q5 9 12 12T22 11M2 19Q5 15 12 18T22 17',
@@ -67,11 +67,22 @@ layers=[layer(0)];
 function clothUI(){
  let l=layers[current];$('#weave').value=l.k;extra.value=l.strength;vis.value=l.tension;
  $('#pile').innerHTML=layers.map((l,i)=>'<button data-layer="'+i+'" style="border-color:hsl('+fabrics[l.k][3]+' 65% 60%)" class="'+(current===i?'on':'')+'">'+(i+1)+'</button>').join('');
- $('#add').disabled=layers.length>=20;$('#remove').disabled=layers.length===1;
- $('#count').textContent=layers.length+' / 20';labels()
+ for(let id of ['#add','#ten','#hundred'])$(id).disabled=layers.length>=100;
+ $('#single').disabled=layers.length===1;
+ let pile=$('#pile');let selected=pile.children[current];if(selected)pile.scrollTop=selected.offsetTop-pile.children[0].offsetTop-26;
+ $('#remove').disabled=layers.length===1;
+ $('#count').textContent=layers.length+' / 100';labels()
 }
 $('#pile').onclick=e=>{if(e.target.dataset.layer!=null){current=+e.target.dataset.layer;clothUI()}};
-$('#add').onclick=()=>{if(layers.length<20){layers.push(layer(layers[current].k));current=layers.length-1;clearScene();clothUI()}};
+function appendLayers(n){
+ let source=layers[current];
+ while(n-->0&&layers.length<100)layers.push({...layer(source.k),strength:source.strength,tension:source.tension});
+ current=layers.length-1;clearScene();clothUI()
+}
+$('#add').onclick=()=>appendLayers(1);
+$('#ten').onclick=()=>appendLayers(10);
+$('#hundred').onclick=()=>appendLayers(100);
+$('#single').onclick=()=>{layers=[layers[current]];current=0;clearScene();clothUI()};
 $('#remove').onclick=()=>{if(layers.length>1){layers.splice(current,1);current=Math.min(current,layers.length-1);clearScene();clothUI()}};
 $('#weave').onchange=e=>{layers[current]=layer(+e.target.value);clearScene();clothUI()};
 $('#fluid').onchange=e=>{liquid=+e.target.value;select(0)};
@@ -91,6 +102,7 @@ function sphere(ctx,x,y,r,k){
 mats.forEach(([name],i)=>{let b=document.createElement('button');b.innerHTML='<canvas width="96" height="96"></canvas>'+name;$('.items').append(b);sphere(b.firstChild.getContext('2d'),48,48,42,i);b.onclick=()=>{mat=i;autoMass()}});
 function autoMass(){let m=volume(radius())*mats[mat][1];mass.value=m<10?Math.max(.01,Math.round(m*100)/100):Math.round(m);labels()}
 function labels(){
+ $('#drop').lastChild && ($('#drop').lastChild.textContent=mode===2&&height.value<0?'Продавить полотно':'Сбросить предмет');
  $('#hot').disabled=mat===6;
  if(mat===6&&initial.value>0)initial.value=0;
  Array.from($('.items').children).forEach((b,i)=>b.classList.toggle('on',i===mat));
@@ -111,7 +123,7 @@ function resize(){let prev=W,old=u,vel=v;let d=Math.min(devicePixelRatio,2);S=c.
 function select(n){
  if(scene===4&&n!==4){layers=savedPile;current=savedCurrent}
  if(n===4&&scene!==4){savedPile=layers;savedCurrent=current;layers=[layer(20)];layers[0].strength=78;layers[0].tension=72;current=0}
- scene=n;let i=n===4?2:n>=3?0:n;mode=i;$('#extra').hidden=!i;$('#extraName').textContent=i===1?'Температура лавы':'Прочность';extra.min=i===1?700:1;extra.max=i===1?1700:100;extra.step=i===1?10:1;extra.value=i===1?1150:42;tabs.forEach((b,j)=>b.classList.toggle('on',n===j));document.body.style.setProperty('--a',['#5ce2ff','#ff974f','#bfa1ff','#bff555','#ff9186','#ffcb76','#6fffc9'][n]);document.body.style.setProperty('--t',['#123143','#41261f','#322550'][i]);$('#medium').textContent=i===2?'Натяжение':'Вязкость';$('#cloth').hidden=n!==2;$('#fluid').hidden=n!==0;vis.value=[fluids[liquid][2],85,55,18,72,78,62][n];
+ scene=n;let i=n===4?2:n>=3?0:n;mode=i;height.min=i===2?-420:0;if(i!==2&&height.value<0)height.value=0;$('#extra').hidden=!i;$('#extraName').textContent=i===1?'Температура лавы':'Прочность';extra.min=i===1?700:1;extra.max=i===1?1700:100;extra.step=i===1?10:1;extra.value=i===1?1150:42;tabs.forEach((b,j)=>b.classList.toggle('on',n===j));document.body.style.setProperty('--a',['#5ce2ff','#ff974f','#bfa1ff','#bff555','#ff9186','#ffcb76','#6fffc9'][n]);document.body.style.setProperty('--t',['#123143','#41261f','#322550'][i]);$('#medium').textContent=i===2?'Натяжение':'Вязкость';$('#cloth').hidden=n!==2;$('#fluid').hidden=n!==0;vis.value=[fluids[liquid][2],85,55,18,72,78,62][n];
  $('#desc').hidden=n<3;$('#desc').textContent=['','','','Условная кислота разъедает материалы с разной скоростью. Сравните мрамор и стекло.','Натяжение меняет высоту отскока. Удары изнашивают полотно.','Сопротивление растёт с глубиной. Лёгкие предметы остаются у поверхности.','Упругий гель гасит удары и медленно восстанавливает форму.'][n];
  $('#conditions').hidden=n!==0;$('#sandMenu').hidden=n!==5;
  $('#salt').hidden=liquid!==7;$('#freeze').hidden=false;
@@ -135,7 +147,7 @@ pause(false);$('#pause').onclick=()=>pause(!paused);$('#reset').onclick=clearSce
 $('#step').onclick=()=>{pause(true);tick();tick()};$('#help').onclick=()=>guide.showModal();$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 $('#nozzle').onclick=()=>toggleJet(!jet);
  $('#dose').onclick=()=>{pour(aim*W);pause(false)};
- $('#drop').onclick=()=>{toggleJet(false);spawn(aim*W,-height.value/100-radius());pause(false)};
+ $('#drop').onclick=()=>{toggleJet(false);let b=spawn(aim*W,-Math.max(0,height.value)/100-radius());if(mode===2&&height.value<0)b.target=-height.value/100-b.r;pause(false)};
 window.onkeydown=e=>{if(guide.open||['INPUT','SELECT'].includes(e.target.tagName))return;if(['Space','ArrowDown'].includes(e.code)){e.preventDefault();$(e.code==='Space'?'#pause':'#drop').click()}};
 
 
@@ -226,7 +238,7 @@ function fallingCloth(l,j){
  x[i]+=dt*vx[i]*.993/W;h[i]+=s[i]*dt
  }
  if(hold>=0){x[hold]=clamp(grab.x/W,0,1);h[hold]=clamp(grab.y-base(j),-5,4)}
- for(let it=0;it<14;it++){
+ for(let it=0;it<(layers.length>32?5:14);it++){
  for(let m=0;m<64;m++){
  let i=it%2?63-m:m,k=i+1;
  if(l.cuts.has(i)||l.burn[i]>=1)continue;
@@ -247,7 +259,7 @@ function fallingCloth(l,j){
  }
  if(l.gone)return;
  for(let b of balls){
- if(b===grab?.b||b.passed>j||b.gone)continue;
+ if(b===grab?.b||b.target!=null||b.passed>j||b.gone)continue;
  let best=b.r+.035,index=-1,nx=0,ny=0;
  for(let i=1;i<64;i++){
  if(l.loose[i]||l.burn[i]>=1)continue;
@@ -263,11 +275,33 @@ function fallingCloth(l,j){
  if(.5*b.m*relative*relative>(600+l.strength**2*9)*(1-.85*l.frost[i]))tearLayer(l,i)
  }
 }
+// Sweep the held body through successive sheets, even on a single fast pointer move.
+function pressThrough(b,target){
+ let bottom=target+b.r;
+ if(target<b.y){b.passed=0;for(let j=0;j<layers.length;j++)if(base(j)<bottom-.015)b.passed=j+1}
+ else for(let j=b.passed||0;j<layers.length;j++){
+ let l=layers[j],y=base(j);
+ if(bottom<=y)break;
+ if(l.cuts.size||l.gone){b.passed=j+1;continue}
+ let touch=clothContact(l,b.x);if(!touch)continue;
+ if(bottom<y+touch.height-.001)break;
+ let i=clamp(touch.i+Math.round(touch.f),1,63);
+ let stretch=(.11+.012*l.strength)*(1-.4*l.tension/100)*(1-.8*l.frost[i])*(1-.8*l.burn[i])*(1-.55*l.wear[i]);
+ let limit=Math.min(stretch,j===layers.length-1?4.12-y:spacing()*.85);
+ let deflection=Math.min(limit,bottom-y);
+ for(let k=Math.max(1,i-5);k<=Math.min(63,i+5);k++){
+ l.h[k]=Math.max(l.h[k],deflection*Math.exp(-((k-i)**2)/7));l.s[k]=0
+ }
+ if(bottom-y<limit)break;
+ tearLayer(l,touch.i);b.passed=j+1
+ }
+ b.y=target
+}
 function fabric(){
  pullCloth();
  for(let j=0;j<layers.length;j++){
  let l=layers[j],h=l.h,s=l.s,t=l.tension/100,y=base(j),torn=l.cuts.size>0;
- if(torn){fallingCloth(l,j);continue}
+ if(torn){if(!l.gone||l.h.some(h=>h<6))fallingCloth(l,j);continue}
  let limit=j===layers.length-1?Math.min(2.4,4.14-y):spacing()*.78;
  let left=torn?Math.min(...l.cuts):-1,right=torn?Math.max(...l.cuts):65;
  for(let i=0;i<=64;i++){
@@ -287,7 +321,7 @@ function fabric(){
  }
  if(l.gone)continue;
  for(let b of balls){
- if(b===grab?.b||b.passed>j||b.gone)continue;
+ if(b===grab?.b||b.target!=null||b.passed>j||b.gone)continue;
  let touch=clothContact(l,b.x);
  if(!touch){if(b.y-b.r>y+limit)b.passed=j+1;continue}
  let {i,f,slope}=touch,point=clamp(i+Math.round(f),1,63);
@@ -352,7 +386,10 @@ function tick(){
  for(let i=0;i<=N;i++){let cold=floorCells[Math.min(127,Math.floor(128*i/N))].cold;v[i]*=1-.6*cold;u[i]=clamp(u[i]+dt*v[i],-2,2)*(1-.18*cold)}
  }
  for(let b of balls){
- if(mode!==2){b.onIce=solid(b);if(!b.onIce){vol+=fluid(b);specialFluid(b)}}else if(b!==grab?.b)airStep(b);
+ if(mode!==2){b.onIce=solid(b);if(!b.onIce){vol+=fluid(b);specialFluid(b)}}else if(b.target!=null){
+ pressThrough(b,Math.min(b.target,b.y+dt*2.7));
+ if(b.y>=b.target)b.target=null
+ }else if(b!==grab?.b)airStep(b);
  b.old=b.y;
  
  b.free=b.y
@@ -362,7 +399,7 @@ function tick(){
  let passes=1;
  for(let b of balls)passes=Math.max(passes,Math.min(16,Math.ceil(Math.hypot(b.vx,b.vy)*dt/Math.max(.02,b.r*.72))));
  for(let pass=0;pass<passes;pass++){
- for(let b of balls)if(b!==grab?.b){
+ for(let b of balls)if(b!==grab?.b&&b.target==null){
  b.x+=b.vx*dt/passes;b.y+=(b.vy*dt-(!b.onIce&&(mode===2||!b.wet)?grav.value/20*dt*dt:0))/passes
  }
  for(let j=0;j<(pass===passes-1?3:1);j++)for(let i=0;i<balls.length;i++){
@@ -399,13 +436,13 @@ c.onpointerdown=e=>{
  if(!b&&mode===2)p=nearest(x,y);
  if(p)$('#hint').hidden=true;if(!b&&!p&&(mode===2||y<line(x)-.1))b=spawn(x,clamp(y,-Y+radius(),mode===2?-radius():y));
  if(!b&&!p){wave(x,.36,9);if(!mode)ripples.push({x,start:time,amp:.22})}
- grab={b,p,x,y,t:e.timeStamp,id:e.pointerId};if(b)b.vx=b.vy=0
+ grab={b,p,x,y,t:e.timeStamp,id:e.pointerId};if(b){b.target=null;b.vx=b.vy=0}
 };
 c.onpointermove=e=>{
  if(stream?.id===e.pointerId){stream.x=clamp(pos(e)[0],0,W);return}
  if(!grab||e.pointerId!==grab.id)return;
  let [x,y]=pos(e),d=Math.max(.012,(e.timeStamp-grab.t)/1000),{b,p}=grab;
- if(b){b.support=null;b.impactShown=false;b.contactTime=null;b.recorded=0;b.lastEntry=-10;if(y<0){b.passed=0;b.last=-1};b.vx=clamp((x-grab.x)/d,-18,18);b.vy=clamp((y-grab.y)/d,-18,18);b.x=clamp(x,b.r,W-b.r);b.y=clamp(y,-Y+b.r,mode===2?0:4.4-b.r);aim=b.x/W}
+ if(b){b.support=null;b.impactShown=false;b.contactTime=null;b.recorded=0;b.lastEntry=-10;if(y<0){b.passed=0;b.last=-1};b.vx=clamp((x-grab.x)/d,-18,18);b.vy=clamp((y-grab.y)/d,-18,18);b.x=clamp(x,b.r,W-b.r);let to=clamp(y,-Y+b.r,4.4-b.r);if(mode===2)pressThrough(b,to);else b.y=to;aim=b.x/W}
  else if(p){grab.y=y;grab.x=x;pullCloth()}
  else wave(x,.32,clamp((y-grab.y)*12,-6,6)+.4);
  if(grab)Object.assign(grab,{x,y,t:e.timeStamp})
@@ -649,6 +686,17 @@ function ocean(){
 function sheets(){
  for(let j=layers.length-1;j>=0;j--){
  let l=layers[j],hue=fabrics[l.k][3],depth=layers.length===1?1.06:Math.min(.6,spacing()*.41),rows=layers.length<5?12:4;
+ if(layers.length>24){
+ if(l.gone&&l.h.every(h=>h>=6))continue;
+ g.beginPath();
+ for(let i=0;i<=64;i++){
+ let x=W*l.reach[i],y=base(j)+l.h[i];
+ if(!i||l.cuts.has(i-1)||l.burn[i-1]>=1)g.moveTo(x,y);else g.lineTo(x,y)
+ }
+ stroke('hsl('+hue+' 64% '+(current===j?80:47+j%3*7)+'%)',Math.max(1/S,spacing()*.83));
+ for(let i=0;i<=64;i++)if(l.frost[i]>.12||l.burn[i]>.04)dot(W*l.reach[i],base(j)+l.h[i],.027,l.frost[i]>.12?'#c3eeff':'#341918');
+ continue
+ }
  function node(i,z){
  let f=l.reach[i];
  let x=(f-.5)*(1+.10*z*depth)+.5;
@@ -688,7 +736,7 @@ function notice(str){report=str;$('#phase').textContent=str}
 function toggleJet(on){
  jet=on;stream=null;$('#nozzle').classList.toggle('on',on);
  $('#hint').hidden=!on&&balls.length>0;
- $('#hint').textContent=on?'Ведите по сцене, чтобы лить азот · −196 °C':mode===2?'Потяните левый край, затем правый, чтобы оторвать полотно':'Перетащите предмет и отпустите или нажмите на сцену'
+ $('#hint').textContent=on?'Ведите по сцене, чтобы лить азот · −196 °C':mode===2?'Тяните шар вниз или задайте высоту ниже 0 м, чтобы продавить полотно':'Перетащите предмет и отпустите или нажмите на сцену'
 }
 function resetLab(){
  fracturedAt=-10;$("#fracture").textContent="";floorCells=Array.from({length:128},()=>({cold:0,damage:0,press:0,q:0,temp:scene===0?bathTemp:20,fraction:0}));
@@ -696,8 +744,20 @@ function resetLab(){
 }
 function cell(x){return clamp(Math.floor(x/W*128),0,127)}
 function pour(x){
- aim=clamp(x/W,.02,.98);showers.push({x:aim*W,age:0});$('#hint').hidden=true;
- if(showers.length>16)showers.shift()
+ aim=clamp(x/W,.02,.98);let p={x:aim*W,age:0};
+ if(mode===2){
+ let delay=.27;
+ p.hits=[];
+ for(let j=0;j<layers.length;j++){
+ let l=layers[j],touch=nitrogenContact(l,p.x);
+ if(!touch)continue;
+ p.hits.push({l,j,delay});
+ delay+=.052+.08*spacing()+.022*l.strength/100
+ }
+ p.end=delay+.55
+ }
+ showers.push(p);$('#hint').hidden=true;
+ if(showers.length>(mode===2?60:16))showers.shift()
 }
 function burst(x,y,r,rock=false){
  for(let i=0;i<Math.min(38,10+r*21);i++){
@@ -706,10 +766,35 @@ function burst(x,y,r,rock=false){
  }
  bits=bits.slice(-260)
 }
-function chill(x,y,power){
+function nitrogenContact(l,x){
+ if(l.cuts.size&&l.cuts.has(Math.floor(x/W*64)))return null;
+ return clothContact(l,x)
+}
+function sprayHeight(p){
+ if(mode!==2)return line(p.x);
+ for(let hit of p.hits){
+ let touch=nitrogenContact(hit.l,p.x);
+ if(touch)return base(hit.j)+touch.height
+ }
+ return 4.4
+}
+function chill(x,y,power,p){
  if(mode===2){
- let l=layers[current];
- for(let i=0;i<=64;i++)l.frost[i]=clamp(l.frost[i]+power*1.6*Math.exp(-((i*W/64-x)**2)/1.45),0,1)
+ for(let hit of p.hits){
+ if(p.age<hit.delay)break;
+ if(p.age>=hit.delay+.54)continue;
+ let l=hit.l;
+ if(!nitrogenContact(l,x))continue;
+ let attenuation=1/(1+.012*hit.j);
+ for(let i=0;i<=64;i++){
+ let dx=l.reach[i]*W-x;
+ if(l.loose[i]||l.burn[i]>=1||Math.abs(dx)>2.6)continue;
+ let gain=power*1.6*attenuation*Math.exp(-dx*dx/1.45);
+ l.frost[i]=Math.min(1,l.frost[i]+gain);
+ l.heat[i]=Math.max(0,l.heat[i]-gain*3)
+ }
+ }
+ if(p.age>=.81)return
  }else{
  for(let i=0;i<128;i++){
  let a=floorCells[i],d=(i+.5)*W/128-x;
@@ -732,15 +817,19 @@ function labStep(){
  if(stream){stream.delay-=dt;if(stream.delay<=0){pour(stream.x);stream.delay=.21}}
  for(let p of showers){
  p.age+=dt;
- if(p.age>.27&&p.age<.81){
- let y=mode===2?base(current)+layers[current].h[Math.round(p.x/W*64)]:line(p.x);
- chill(p.x,y,dt*1.52)
+ if(p.age>.27&&p.age<(p.end||.81)){
+ chill(p.x,sprayHeight(p),dt*1.52,p)
  }
  }
- showers=showers.filter(p=>p.age<.84);
- let peak=0;
+ showers=showers.filter(p=>p.age<(p.end||.84));
+ let peak=0,frozenLayers=0;
  if(scene===0){phaseTick();stepGrid()}else if(mode===2){
- for(let l of layers)for(let i=0;i<=64;i++){l.frost[i]=Math.max(0,l.frost[i]-dt*.021);peak=Math.max(peak,l.frost[i])}
+ for(let l of layers){
+ let max=0;
+ for(let i=0;i<=64;i++){l.frost[i]=Math.max(0,l.frost[i]-dt*.021);max=Math.max(max,l.frost[i])}
+ if(max>.1&&!l.gone)frozenLayers++;
+ peak=Math.max(peak,max)
+ }
  }else for(let a of floorCells){
  if(scene===5&&drySand)a.temp+=(20-a.temp)*dt*.12;
  a.cold=Math.max(0,a.cold-dt*(mode===1?.036*extra.value/1150:.014));peak=Math.max(peak,a.cold)
@@ -748,7 +837,7 @@ function labStep(){
  if(scene!==0&&(showers.length||peak>.01||report.startsWith('❄'))){
  if(scene===5&&drySand){let t=Math.min(...floorCells.map(a=>a.temp));notice(t<19?'❄ Сухие зёрна · '+Math.round(t)+' °C':'')}
  else if(showers.length&&peak<.01)notice('❄ Струя азота');
- else if(peak>.01)notice('❄ '+(mode===2?'Промерзание':mode===1?'Каменная корка':scene===0&&[0,1,7].includes(liquid)?'Ледяной покров':'Застывший слой')+' · '+Math.round(peak*100)+' %');
+ else if(peak>.01)notice('❄ '+(mode===2?'Охлаждено слоёв '+frozenLayers+' / '+layers.length+' · максимум':mode===1?'Каменная корка':scene===0&&[0,1,7].includes(liquid)?'Ледяной покров':'Застывший слой')+' · '+Math.round(peak*100)+' %');
  else notice('')
  }
  for(let q of bits){q.age+=dt;q.x+=q.vx*dt;q.vy+=dt*grav.value/10;q.y+=q.vy*dt;
@@ -1317,7 +1406,8 @@ function drawCold(){
  for(let b of balls)if(b.onIce||b.y+b.r<-.1-level)item(b)}
  }
  for(let p of showers){
- let y=mode===2?base(current)+layers[current].h[Math.round(p.x/W*64)]:line(p.x);
+ if(p.age>.83)continue;
+ let y=sprayHeight(p);
  for(let j=0;j<55;j++){
  let t=(p.age-j*.009)/.31;if(t<0||t>1)continue;
  let x=p.x+(randFixed(j)-.5)*(.08+t*.62);
@@ -1341,7 +1431,7 @@ function draw(){
  for(let i=-7;i<5;i++)path(0,i,W,i,'#adcfff0d');
  for(let i=0;i<=30;i++)path(W-(i%5?.11:.26),-i/5,W,-i/5,'#bcd6ed66');
  g.font=12/S+'px system-ui';g.textAlign='right';g.fillStyle='#92abc3';
- for(let i=0;i<=6;i++)g.fillText(i+' м',W-.37,-i+.06);
+ for(let i=mode===2?-4:0;i<=6;i++)g.fillText(i+' м',W-.37,-i+.06);
  let x=clamp(aim*W,radius(),W-radius()),y=Math.max(-6.48,-height.value/100-radius());
  if(!grab&&!balls.some(b=>b.y< -6.5)){
  g.setLineDash([.09,.1]);path(x,y,x,0,a+'a0');g.setLineDash([]);
