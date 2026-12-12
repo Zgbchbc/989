@@ -55,5 +55,7 @@ for(let [temp,h] of [[1200,.2],[1200,4],[20,.2]]){
  console.log(temp,h,contacts,ball.y,fractureInfo,floorCells[64].cold);
  check(temp===1200?ball.y>1&&contacts<=1&&floorCells[64].cold<.12:ball.onIce,'ice penetration')
 }
+select(2);layers=[layer(1)];current=0;$('#hundred').onclick();check(layers.length===100,'100 layers');height.value=-380;$('#drop').onclick();step(190);check(layers.every(l=>l.cuts.size)&&balls[0].y>3,'press through stack');console.log('stack',layers.length,balls[0].y);$('#single').onclick();let hand=drop(1,1);grab={id:1,b:hand,t:0,x:hand.x,y:hand.y};c.onpointermove({pointerId:1,clientX:S*W/2,clientY:S*(Y+2),timeStamp:250});check(hand.y>1.99&&layers[0].cuts.size===1,'manual press');select(0);check(+height.value===0,'reset height');
+select(2);layers=[layer(0)];current=0;appendLayers(99);pour(W/2);step(40);check(layers[0].frost[32]>0&&layers[1].frost[32]===0&&layers[99].frost[32]===0,'top first');step(160);check(layers[15].frost[32]>.1&&layers[50].frost[32]===0,'middle');step(850);console.log(report);check(layers.every(l=>l.frost[32]>.3),'all 100 freeze');clearScene();tearLayer(layers[0],32);pour(W/2);step(40);check(layers[1].frost[32]>0,'gap');
 console.log('Assertions:',count)`;
 vm.runInNewContext([mock, program, checks].join('\n'), {console,performance});
