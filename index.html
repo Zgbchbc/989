@@ -18,7 +18,7 @@ nav button{padding:9px 13px;font-size:13px}#tools{display:flex;gap:6px;grid-colu
 <header><strong><i data-i="0"></i>Flux<span>Lab</span></strong>
 <nav><button data-i="1">Жидкости</button><button data-i="2">Лава</button><button data-i="3">Ткань</button><button>Кислота</button><button>Батут</button><button>Песок</button><button>Гель</button></nav>
 <div class="row"><button id="help" data-i="4" title="Управление"></button><button data-i="5" id="full" title="На весь экран"></button></div></header>
-<main><article><canvas id="scene"></canvas><div id="info"><em id="statusText"></em><br>Удар при сбросе<br><span id="impact">— м/с · — Дж</span><br><span id="thermal"></span><br><span id="steamStats"></span><span id="fuelLeft" style="display:block;color:#ffbe87;font:12px system-ui"></span><span id="phase"></span><span id="fracture" style="font:11px system-ui;color:#c1deed"></span></div>
+<main><article><canvas id="scene"></canvas><div id="info"><em id="statusText"></em><br>Первый удар при сбросе<br><span id="impact">— м/с · — Дж</span><br><span id="thermal"></span><br><span id="steamStats"></span><span id="fuelLeft" style="display:block;color:#ffbe87;font:12px system-ui"></span><span id="phase"></span><span id="fracture" style="font:11px system-ui;color:#c1deed"></span></div>
 <div id="hint">Перетащите предмет и отпустите или нажмите на сцену</div>
 <footer><section><button id="pause" title="Пауза"></button><button id="step" title="Один кадр" data-i="8"></button><button id="reset" title="Очистить сцену" data-i="9"></button><button id="speed" title="Скорость симуляции">1×</button></section></footer></article>
 <aside><div id="tools"><button id="nozzle">❄ Жидкий азот</button><button id="dose">Вылить порцию</button></div><p id="desc" hidden></p><select aria-label="Жидкость" id="fluid"></select>
@@ -104,7 +104,9 @@ function clearScene(){
 }
 function resize(){let prev=W,old=u,vel=v;let d=Math.min(devicePixelRatio,2);S=c.clientHeight/12;W=c.clientWidth/S;H=12;Y=7.6;N=Math.min(480,Math.ceil(c.clientWidth/3));c.width=c.clientWidth*d;c.height=c.clientHeight*d;g.setTransform(S*d,0,0,S*d,0,Y*S*d);
  if(!prev){clearScene();return}
- let k=W/prev;for(let b of balls)b.x*=k;for(let p of rope){p.x*=k;p.px*=k}
+ let k=W/prev;
+ for(let group of [balls,showers,bits,bubbles,cracks,icePieces,glassPatches,splashes,ripples,spray,mist,embers])for(let o of group)if(Number.isFinite(o.x))o.x*=k;
+ if(stream)stream.x*=k;for(let p of rope){p.x*=k;p.px*=k}
  u=new Float64Array(N+1);v=u.slice();for(let i=0;i<=N;i++){let j=Math.round(i*(old.length-1)/N);u[i]=old[j];v[i]=vel[j]}}
 function select(n){
  if(scene===4&&n!==4){layers=savedPile;current=savedCurrent}
@@ -113,7 +115,7 @@ function select(n){
  $('#desc').hidden=n<3;$('#desc').textContent=['','','','Условная кислота разъедает материалы с разной скоростью. Сравните мрамор и стекло.','Натяжение меняет высоту отскока. Удары изнашивают полотно.','Сопротивление растёт с глубиной. Лёгкие предметы остаются у поверхности.','Упругий гель гасит удары и медленно восстанавливает форму.'][n];
  $('#conditions').hidden=n!==0;$('#sandMenu').hidden=n!==5;
  $('#salt').hidden=liquid!==7;$('#freeze').hidden=false;
- if(n===5)$('#desc').textContent='Расплав кварца при остывании образует стекло. Влажный песок расходует часть энергии на испарение воды.';
+ if(n===5)$('#desc').textContent='В сухом песке предмет тормозят трение и сопротивление зёрен. Расплав кварца при остывании образует стекло. Влажный песок расходует часть энергии на испарение воды.';
  if(n===3){$('#extra').hidden=false;extra.value=65;$('#extraName').textContent='Активность'}
  if(n===5||n===6)$('#medium').textContent=n===5?'Сопротивление':'Упругость';if(i===2)clothUI();labels();clearScene()}
 $('#bath').onchange=e=>{bathTemp=+e.target.value;clearScene()};
@@ -126,7 +128,7 @@ $('#bath').onchange=e=>{bathTemp=+e.target.value;clearScene()};
  tabs.forEach((b,i)=>b.onclick=()=>select(i));autoMass();resize();select(0);window.onresize=resize;
 function bStart(){return mat===6?Math.min(0,+initial.value):+initial.value}
 function spawn(x,y){
- $('#hint').hidden=true;let r=radius(),b={x:clamp(x,r,W-r),y,r,m:+mass.value,k:mat,f:shape,coat:0,film:0,melt:0,temp:bStart(),fire:[1,7,24].includes(mat)&&+initial.value>=270,char:0,r0:r,m0:+mass.value,vx:0,vy:0,wet:false};if(balls.length>=40)balls.shift();balls.push(b);return b
+ $('#hint').hidden=true;let r=radius(),b={x:clamp(x,r,W-r),y,r,m:+mass.value,k:mat,f:shape,coat:0,film:0,melt:0,temp:bStart(),fire:[1,7,24].includes(mat)&&+initial.value>=270,char:0,r0:r,m0:+mass.value,vx:0,vy:0,wet:false};if(balls.length>=40)balls.splice(balls[0]===grab?.b?1:0,1);balls.push(b);return b
 }
 function pause(p){paused=p;$('#pause').innerHTML=svg(p?7:6);$('#pause').title=p?'Продолжить':'Пауза';$('#statusText').textContent=p?'Ⅱ  Пауза':'●  Симуляция'}
 pause(false);$('#pause').onclick=()=>pause(!paused);$('#reset').onclick=clearScene;$('#speed').onclick=e=>{rate=rate===1?.25:rate===.25?.5:1;e.currentTarget.textContent=rate+'×'};
@@ -145,18 +147,29 @@ function wave(x,r,force){
 }
 function hit(b,speed){
  let E=b.m*speed**2/2;
- $('#impact').textContent=speed.toFixed(2)+' м/с · '+Math.round(E).toLocaleString('ru')+' Дж';
+ if(!b.impactShown){b.impactShown=true;
+ $('#impact').textContent=speed.toFixed(2)+' м/с · '+Math.round(E).toLocaleString('ru')+' Дж'}
  if(mode===2||speed<.35)return;
  splash(b,speed,E)
+}
+const dragCoeffs=[.47,1.07,.86,.37,.57,.45,.32,.39];
+function airStep(b){
+ const speed=Math.hypot(b.vx,b.vy),area=(b.f===1?4:pi)*b.r*b.r;
+ const drag=1+dt*.5*1.2*dragCoeffs[b.f]*area*speed/(b.m+b.coat);
+ b.vx/=drag;b.vy=(b.vy+dt*grav.value/10)/drag
 }
 function fluid(b){
  let depth=clamp(b.y+b.r-line(b.x),0,2*b.r),vol=volume(b.r,b.f)*(b.f===1||b.f===2?depth/(2*b.r):depth**2*(3*b.r-depth)/(4*b.r**3));
  if(depth>0&&!b.wet){b.wet=true;if(b!==grab?.b&&b.vy>0&&time-(b.lastEntry??-10)>.4){b.lastEntry=time;let speed=Math.sqrt(Math.max(0,b.vx**2+b.vy**2-2*grav.value/10*Math.min(depth,b.vy*dt)));if(!b.recorded||speed>b.recorded){hit(b,speed);b.recorded=speed}else if(speed>1.3)splash(b,speed,b.m*speed**2*.5)}}
  if(b.y+b.r<Math.min(-level,line(b.x))-.06&&(b.vy<0||b===grab?.b))b.wet=false;
+ if(vol&&(scene===6||scene===5&&drySand)){
+ if(b!==grab?.b)b.vy+=dt*grav.value/10;
+ return 0
+ }
  if(vol&&b!==grab?.b){
  let f=vol/volume(b.r,b.f),mu=scene===6?.04:localViscosity(b.x),ratio=density()*(vol+f*b.coat/917)/(b.m+b.coat);
  let added=[.48,.68,.61,.32,.23,.33,.41,.38][b.f]*ratio;
- let cd=[.47,1.07,.86,.37,.57,.45,.32,.39][b.f];
+ let cd=dragCoeffs[b.f];
  let slip=clamp(v[idx(b.x)]*.14,-1.7,1.7);
  let projected=pi*(b.r+shellWidth(b))**2*(1-.28*b.film)*Math.min(1,depth/b.r);
  let viscous=(mu**2*15*f+mu*5*ratio)*(1-.32*b.film);
@@ -165,7 +178,7 @@ function fluid(b){
  b.vy=slip+(b.vy-slip+dt*(grav.value/10)*(1-ratio)/(1+added))/drag;b.vx/=drag;
  b.vx+=clamp((line(b.x+.12)-line(b.x-.12))*ratio,-2,2)*dt;
  if(b.vy<-.4&&f<.96)wave(b.x,b.r,Math.max(-.18,b.vy*f*dt*1.3));
- }else if(!vol&&b!==grab?.b){b.immersed=0;b.vy+=dt*grav.value/10}
+ }else if(!vol&&b!==grab?.b){b.immersed=0;airStep(b)}
  return vol
 }
 
@@ -177,7 +190,7 @@ function tearLayer(l,index){
  if(l.frost[i]>.25)burst(l.reach[i]*W,base(layers.indexOf(l))+l.h[i],.44);
  l.cuts.add(i);
  let left=Math.min(...l.cuts),right=Math.max(...l.cuts);
- l.gone=left<32&&right>=32;
+ l.gone=left<32&&right>=32&&right-left>=4;
  for(let k=0;k<=64;k++){
  if(l.gone||(k>left&&k<=right)){l.loose[k]=1;l.s[k]=Math.max(.18,l.s[k])}
  }
@@ -263,7 +276,7 @@ function fabric(){
  }
  if(!i||i===64)continue;
  let a=l.cuts.has(i-1)?h[i]:h[i-1],b=l.cuts.has(i)?h[i]:h[i+1];
- let sag=Math.sin(i*pi/64)*Math.min(.37*(1-t)+.025,limit*.34);
+ let sag=Math.sin(i*pi/64)*Math.min((.37*(1-t)+.025)*grav.value/98,limit*.34);
  let elasticity=1+.8*l.frost[i];
  s[i]+=((a+b-2*h[i])*(660+2400*t)*elasticity+(sag-h[i])*(22+70*t)*elasticity)*dt;
  s[i]*=scene===4?.986:.976
@@ -279,8 +292,9 @@ function fabric(){
  if(!touch){if(b.y-b.r>y+limit)b.passed=j+1;continue}
  let {i,f,slope}=touch,point=clamp(i+Math.round(f),1,63);
  let gap=b.y+b.r-y-touch.height;
- if(gap<0||b.vy<0)continue;
- let speed=Math.hypot(b.vx,b.vy),energy=b.m*b.vy**2*.5;
+ let resting=b.support===l&&Math.abs(gap)<.04&&Math.abs(b.vy)<.75;
+ if(!resting&&(gap<0||b.vy<0)){if(b.support===l)b.support=null;continue}
+ let speed=resting?0:Math.hypot(b.vx,b.vy),energy=resting?0:b.m*b.vy**2*.5;
  if((b.k===6||b.k===3&&b.temp< -65)&&speed>7&&l.frost[i]>.4){burst(b.x,b.y,.55);b.gone=true;continue}
  let cap=(1-.92*l.burn[point])*(1-.90*l.frost[point])*(390+l.strength**2*7)*(1.12-.25*t)*[1,1.1,1,.48,.86,.54,1,.42][b.f]*(1-.72*l.wear[point]);
  if(b.vy>1.3){
@@ -291,16 +305,21 @@ function fabric(){
  if(energy>cap||b.m*grav.value/10>cap*1.1){
  tearLayer(l,i);b.vy=Math.sqrt(Math.max(0,b.vy*b.vy-2*cap/b.m));b.passed=j+1;continue
  }
- let impact=b.vy,compression=clamp(b.m/(b.m+100),.04,1)*(1-.66*l.frost[point]);
+ let impact=resting?0:b.vy,compression=clamp(b.m/(b.m+100),.04,1)*(1-.66*l.frost[point]);
  if(impact>.75)for(let k=Math.max(1,i-7);k<=Math.min(63,i+7);k++){
  if(l.loose[k])continue;
  s[k]+=Math.min(10,impact)*compression*Math.exp(-((k-point)**2)/(scene===4?24:7))
  }
- let push=Math.min(Math.max(0,limit-h[point]),gap*compression);
+ b.support=impact<=.75?l:null;
+ if(impact<=.75){
+ let load=Math.min(100,b.m*grav.value/10/(5+l.strength*.22));
+ for(let k=Math.max(1,point-5);k<=Math.min(63,point+5);k++)s[k]+=dt*load*Math.exp(-((k-point)**2)/10)
+ }
+ let push=Math.min(Math.max(0,limit-h[point]),resting?0:gap*compression);
  h[point]+=push;b.y=y+touch.height+push-b.r;
  let bounce=(scene===4?.55+.4*t:.10+.31*t+(b.k===3?.24:0))*(1-.78*l.frost[point])*(1-.32*l.wear[point]);
  b.vy=impact>.75?-impact*bounce:clamp(s[point],-.65,.65);
- b.vx=b.vx*.994+clamp(slope,-.7,.7)*dt*grav.value/10
+ b.vx=b.vx*.994+clamp((h[point+1]-h[point-1])*32/W,-.7,.7)*dt*grav.value/10
  }
  }
 }
@@ -333,7 +352,7 @@ function tick(){
  for(let i=0;i<=N;i++){let cold=floorCells[Math.min(127,Math.floor(128*i/N))].cold;v[i]*=1-.6*cold;u[i]=clamp(u[i]+dt*v[i],-2,2)*(1-.18*cold)}
  }
  for(let b of balls){
- if(mode!==2){b.onIce=solid(b);if(!b.onIce){vol+=fluid(b);specialFluid(b)}}else if(b!==grab?.b)b.vy+=grav.value/10*dt;
+ if(mode!==2){b.onIce=solid(b);if(!b.onIce){vol+=fluid(b);specialFluid(b)}}else if(b!==grab?.b)airStep(b);
  b.old=b.y;
  
  b.free=b.y
@@ -344,7 +363,7 @@ function tick(){
  for(let b of balls)passes=Math.max(passes,Math.min(16,Math.ceil(Math.hypot(b.vx,b.vy)*dt/Math.max(.02,b.r*.72))));
  for(let pass=0;pass<passes;pass++){
  for(let b of balls)if(b!==grab?.b){
- b.x+=b.vx*dt/passes;b.y+=(b.vy*dt-(mode!==2&&!b.onIce&&!b.wet?grav.value/20*dt*dt:0))/passes
+ b.x+=b.vx*dt/passes;b.y+=(b.vy*dt-(!b.onIce&&(mode===2||!b.wet)?grav.value/20*dt*dt:0))/passes
  }
  for(let j=0;j<(pass===passes-1?3:1);j++)for(let i=0;i<balls.length;i++){
  let a=balls[i];
@@ -366,8 +385,8 @@ function tick(){
  for(let b of balls)if((b.k===6||b.k===3&&b.temp< -65)&&b.y>4.4-b.r&&b.vy>4){burst(b.x,b.y,.6);b.gone=true}
  heat();
  for(let b of balls){
- if(b.x<b.r||b.x>W-b.r){b.x=clamp(b.x,b.r,W-b.r);b.vx*=-rebound(b)}
- if(b.y>4.4-b.r){b.y=4.4-b.r;b.vy=b.vy<.18?0:-Math.abs(b.vy)*rebound(b)*(mode===2?1:.56);b.vx*=.93}
+ if(b.x<b.r||b.x>W-b.r){b.x=clamp(b.x,b.r,W-b.r);if((b.x===b.r&&b.vx<0)||(b.x===W-b.r&&b.vx>0))b.vx*=-rebound(b)}
+ if(b.y>4.4-b.r){b.y=4.4-b.r;if(b.vy>0)b.vy=b.vy<.18?0:-b.vy*rebound(b)*(mode===2?1:.56);b.vx*=.93}
  if(b.y< -32){b.y=-32;b.vy=Math.max(0,b.vy)}
  }
  advanceSpray()
@@ -386,7 +405,7 @@ c.onpointermove=e=>{
  if(stream?.id===e.pointerId){stream.x=clamp(pos(e)[0],0,W);return}
  if(!grab||e.pointerId!==grab.id)return;
  let [x,y]=pos(e),d=Math.max(.012,(e.timeStamp-grab.t)/1000),{b,p}=grab;
- if(b){b.recorded=0;b.lastEntry=-10;if(y<0){b.passed=0;b.last=-1};b.vx=clamp((x-grab.x)/d,-18,18);b.vy=clamp((y-grab.y)/d,-18,18);b.x=clamp(x,b.r,W-b.r);b.y=clamp(y,-Y+b.r,mode===2?0:4.4-b.r);aim=b.x/W}
+ if(b){b.support=null;b.impactShown=false;b.contactTime=null;b.recorded=0;b.lastEntry=-10;if(y<0){b.passed=0;b.last=-1};b.vx=clamp((x-grab.x)/d,-18,18);b.vy=clamp((y-grab.y)/d,-18,18);b.x=clamp(x,b.r,W-b.r);b.y=clamp(y,-Y+b.r,mode===2?0:4.4-b.r);aim=b.x/W}
  else if(p){grab.y=y;grab.x=x;pullCloth()}
  else wave(x,.32,clamp((y-grab.y)*12,-6,6)+.4);
  if(grab)Object.assign(grab,{x,y,t:e.timeStamp})
@@ -408,7 +427,10 @@ function heat(){
  let lava=mode===1&&contact>0,wet=!mode&&contact>0;
  let rate=(.12/b.r)**.65*12/Math.cbrt(b.m),limit=limits[b.k],fuel=[1,3,7,14,24].includes(b.k);
  let old=b.temp;b.regime="";b.film=0;
- if(lava)b.temp+=(+extra.value-b.temp)*Math.min(1,Math.sqrt(contact)*rate*dt);
+ if(lava){
+ let area=4*pi*b.r*b.r*contact,capacity=b.m*capacities[b.k];
+ b.temp+=(+extra.value-b.temp)*(1-Math.exp(-dt*185*area/capacity))
+ }
  else if(scene===0&&wet)coolObject(b,contact);
  else if(scene===5&&wet){}else if(wet){
  let delta=(b.temp-poolTemp)*Math.min(1,dt*clamp(rate*.55/capacities[b.k],.35,3)*Math.sqrt(contact));
@@ -428,12 +450,12 @@ function heat(){
  if(b.coat>0)b.coat=Math.max(0,b.coat-dt*.42*area)
  }
  if(fuel&&(lava||!b.out)&&b.temp>=limit)b.fire=true;
- if(b.fire&&wet&&scene!==5){
+ if(b.fire&&wet&&(scene!==5||!drySand&&contact>.6)){
  b.out=true;b.fire=false;b.char=Math.max(.92,b.char);
  embers=embers.filter(e=>e.b!==b);
  if(water)for(let i=0;i<16;i++)steam(b,1)
  }
- let state=b.out?'Потушено':lava?'Нагрев':wet&&old>boiling&&water?'Кипение':Math.abs(b.temp-poolTemp)<1?'Равновесие':b.temp>(wet?poolTemp:20)?'Остывание':'Нагрев';
+ let state=b.out?'Потушено':lava?(Math.abs(b.temp-extra.value)<1?'Равновесие':b.temp>extra.value?'Остывание':'Нагрев'):wet&&old>boiling&&water?'Кипение':Math.abs(b.temp-poolTemp)<1?'Равновесие':b.temp>(wet?poolTemp:20)?'Остывание':'Нагрев';
  if(b.coat>.001&&!b.regime)b.regime='Оболочка '+b.coat.toFixed(2)+' кг';
  if(b.regime&&!b.out)state=b.regime;
  if(b.onIce)state=scene===5?'На стекле':scene===0&&phaseData.aqueous?'На льду':'На корке';
@@ -455,10 +477,11 @@ function heat(){
  b.r-=dt*rate*air*clamp((b.temp+100)/650,.55,2.4)*(1-.18*b.char);
  }
  else{let lost=Math.min(.99,b.melt);b.r*=Math.cbrt(1-lost);b.melt=0}
- if(!b.fire&&b.k===6&&!lava)b.temp=Math.max(0,b.temp-14*dt);
+ 
  b.m=b.m0*(Math.max(0,b.r)/b.r0)**3
  }
  if(b.r<.018){b.gone=true;state=scene===3?'Растворено':fuel?'Сгорело':'Расплавлено';if(grab?.b===b)grab=null}
+ if(b.gone&&b.fire)embers=embers.filter(e=>e.b!==b);
  if(b.fire||b.out)fuelMsg=mats[b.k][0]+' · '+(b.gone?'Сгорело':b.out?'Потушено':'Осталось '+Math.max(.1,b.m).toFixed(1)+' кг · '+Math.ceil(100*b.m/b.m0)+' %');
  if((b.temp>21||b.temp<19||b.out||lava||b.gone||wet||b.onIce)&&mode!==2)msg=mats[b.k][0]+' · '+Math.round(b.temp)+' °C · '+state
  }
@@ -668,7 +691,7 @@ function toggleJet(on){
  $('#hint').textContent=on?'Ведите по сцене, чтобы лить азот · −196 °C':mode===2?'Потяните левый край, затем правый, чтобы оторвать полотно':'Перетащите предмет и отпустите или нажмите на сцену'
 }
 function resetLab(){
- fracturedAt=-10;$("#fracture").textContent="";floorCells=Array.from({length:128},()=>({cold:0,damage:0,press:0,q:0,temp:bathTemp,fraction:0}));
+ fracturedAt=-10;$("#fracture").textContent="";floorCells=Array.from({length:128},()=>({cold:0,damage:0,press:0,q:0,temp:scene===0?bathTemp:20,fraction:0}));
  initPhase();showers=[];bits=[];bubbles=[];notice('');toggleJet(false)
 }
 function cell(x){return clamp(Math.floor(x/W*128),0,127)}
@@ -694,7 +717,9 @@ function chill(x,y,power){
  if(scene===0){
  let factor=[1,.94,.52,.56,.95,.63,.7,.88][liquid];
  a.q+=gain*292*factor*clamp((a.temp+196)/180,.02,1)
- }else a.cold=clamp(a.cold+gain,0,1);a.damage=Math.max(0,a.damage-gain*.6)
+ }else if(scene===5&&drySand){a.temp=Math.max(-196,a.temp-gain*(a.temp+196)*2);continue}
+ else a.cold=clamp(a.cold+gain,0,1);
+ a.damage=Math.max(0,a.damage-gain*.6)
  }}
  for(let b of balls)if(Math.abs(b.x-x)<b.r+.58&&b.y<y+.5){
  b.temp+=(-196-b.temp)*Math.min(.9,power*4/Math.max(1,Math.cbrt(b.m)/2));
@@ -717,10 +742,12 @@ function labStep(){
  if(scene===0){phaseTick();stepGrid()}else if(mode===2){
  for(let l of layers)for(let i=0;i<=64;i++){l.frost[i]=Math.max(0,l.frost[i]-dt*.021);peak=Math.max(peak,l.frost[i])}
  }else for(let a of floorCells){
+ if(scene===5&&drySand)a.temp+=(20-a.temp)*dt*.12;
  a.cold=Math.max(0,a.cold-dt*(mode===1?.036*extra.value/1150:.014));peak=Math.max(peak,a.cold)
  }
  if(scene!==0&&(showers.length||peak>.01||report.startsWith('❄'))){
- if(showers.length&&peak<.01)notice('❄ Струя азота');
+ if(scene===5&&drySand){let t=Math.min(...floorCells.map(a=>a.temp));notice(t<19?'❄ Сухие зёрна · '+Math.round(t)+' °C':'')}
+ else if(showers.length&&peak<.01)notice('❄ Струя азота');
  else if(peak>.01)notice('❄ '+(mode===2?'Промерзание':mode===1?'Каменная корка':scene===0&&[0,1,7].includes(liquid)?'Ледяной покров':'Застывший слой')+' · '+Math.round(peak*100)+' %');
  else notice('')
  }
@@ -734,17 +761,18 @@ function solid(b){
  let i=cell(b.x),a=floorCells[i],glass=scene===5&&a.glass>.12;
  let cover=glass?a.glass:a.cold,top=-level-.12*cover;
  if(glass&&a.owner===b)return false;
- if(glass)a.cold=cover;
- if(a.cold<.12||b.y+b.r<top||b.y-b.r>top+.13+Math.max(0,b.vy)*dt||b.vy<0||b===grab?.b)return false;
+ 
+ if(cover<.12||b.y+b.r<top-(b.onIce?.006:0)||b.y-b.r>top+.13+Math.max(0,b.vy)*dt||b.vy<0||b===grab?.b)return false;
  let E=.5*b.m*b.vy**2;
- let max=(mode===1?28000:12500)*a.cold**1.65*(.45+b.r*2.5)*[1,1.3,1,.42,.8,.42,1,.35][b.f];
+ let max=(mode===1?28000:12500)*cover**1.65*(.45+b.r*2.5)*[1,1.3,1,.42,.8,.42,1,.35][b.f];
  if((b.k===6||b.k===3&&b.temp< -65)&&b.vy>5){
  burst(b.x,b.y,.48);b.gone=true;notice('Предмет раскололся');a.damage+=Math.min(.5,E/max);return true
  }
- let work=(E+dt*b.m*grav.value*.035)/Math.max(1,max);
- if(b.vy>.35)$('#impact').textContent=b.vy.toFixed(2)+' м/с · '+Math.round(E)+' Дж';
+ let load=b.m*grav.value/10;
+ let work=E/Math.max(1,max)+dt*Math.max(0,load/Math.max(1,max*.55)-1);
+ if(b.vy>.35&&!b.impactShown){b.impactShown=true;$('#impact').textContent=b.vy.toFixed(2)+' м/с · '+Math.round(E)+' Дж'}
  a.damage+=work;
- if(scene===0){let exchange=(b.temp-a.temp)*Math.min(.18,dt*22*pi*b.r*b.r/Math.max(.05,b.m*capacities[b.k]**.7)*11);b.temp-=exchange;deposit(b.x,b.r,exchange*b.m*capacities[b.k])}else if(b.temp>0){
+ if(scene===0){let exchange=(b.temp-a.temp)*Math.min(.18,dt*22*pi*b.r*b.r/Math.max(.05,b.m*capacities[b.k]**.7)*11);b.temp-=exchange;deposit(b.x,b.r,exchange*b.m*capacities[b.k])}else if(!glass&&b.temp>0){
  let lost=Math.min(b.temp,dt*(12+.19*b.temp)),heat=lost*b.m*capacities[b.k];
  a.cold=Math.max(0,a.cold-heat/(mode===1?95000:36000));b.temp-=lost
  }
@@ -769,25 +797,37 @@ function specialFluid(b){
  if(b===grab?.b)return;
  let depth=b.y+b.r-line(b.x);
  if(scene===5&&depth>0){
- if(drySand){b.vy/=1+dt*(6+depth*56+Math.abs(b.vy)*.95);if(depth>b.r*1.4&&b.vy<.36)b.vy=0;b.vx*=.89;return}
+ if(drySand){
+ // Depth-dependent friction and inertial drag for granular penetration.
+ let area=pi*b.r*b.r,ratio=1600*area/b.m,packing=.28+vis.value*.009;
+ let support=grav.value/10*packing*depth*ratio*8;
+ let drag=1+dt*packing*ratio*2.7*Math.hypot(b.vx,b.vy)*Math.min(1,depth/b.r);
+ if(b.vy>0)b.vy=Math.max(0,b.vy-dt*support)/drag;
+ else b.vy=Math.min(0,b.vy+dt*support)/drag;
+ b.vx=Math.sign(b.vx)*Math.max(0,Math.abs(b.vx)-dt*support*.55)/drag;
+ return
+ }
  let q=vis.value/100,f=clamp(depth/(2*b.r),0,1);
  b.vx/=1+dt*(2+q*25)*f;
  let resistance=f*(5+q*65)*(1+Math.min(3,depth));
  b.vy/=1+dt*resistance;
- if(Math.abs(b.vy)<.003&&depth>b.r*.6)b.vy=0;
+ if(depth>b.r*.6){
+ let yieldSpeed=dt*q*depth*(5+12*q);
+ b.vy=Math.sign(b.vy)*Math.max(0,Math.abs(b.vy)-yieldSpeed)
+ }
  }
  if(scene===6&&depth>0){
  let stiff=vis.value/100;
- let spring=(48+345*stiff)/(1+b.m/420),compression=Math.min(2.5,depth);
+ let spring=(48+345*stiff)*(b.r/.22)**1.5/(.45+b.m/290),compression=Math.min(2.5,depth);
  let force=spring*compression*(1+.14*compression**2);
- b.vy-=dt*force;b.vy/=1+dt*(4.7-3.1*stiff);b.vx/=1+dt*3.4
+ b.vy-=dt*force;b.vy/=1+dt*(.92-.65*stiff)*Math.sqrt(spring);b.vx/=1+dt*3.4
  }
  if(scene===3&&depth>0){
  let speed=[.7,.3,.2,.08,.92,.16,1,.35,.002,0,.03,.43,.01,.46,.54,.8,1,.05,.01,.59,.01,.025,.01,.005,.5,.005][b.k];
  let loss=speed*extra.value*.00084*dt*Math.min(1,depth/(2*b.r))*clamp(1+(b.temp-20)*.003,.25,2.4);
  if(loss>0){
  b.r=Math.max(.012,b.r-loss);b.m=b.m0*(b.r/b.r0)**3;
- if(rand()<speed*.7)bubbles.push({x:b.x+(rand()-.5)*2*b.r,y:b.y,v:1+rand()*2,r:.02+rand()*.05})
+ if(rand()<speed*.7*extra.value/100)bubbles.push({x:b.x+(rand()-.5)*2*b.r,y:b.y,v:1+rand()*2,r:.02+rand()*.05})
  }
  notice(mats[b.k][0]+' · '+(b.r<.018?'Растворено':speed<.02?'Устойчиво':'Осталось '+Math.round(100*b.m/b.m0)+' %'))
  }
@@ -1014,7 +1054,7 @@ function sandHeat(){
  let a=glassPatches.find(p=>Math.abs(p.x-b.x)<p.r*.85&&p.solid<.95);
  if(!a){
  let r=Math.max(.08,b.r*1.35);
- a={owner:b,x:b.x,r,m:Math.max(.035,pi*r*r*.035*1600),T:20,water:drySand?0:.26,fused:0,solid:0};
+ a={owner:b,x:b.x,r,m:Math.max(.035,pi*r*r*.035*1600),T:drySand?floorCells[cell(b.x)].temp:20,water:drySand?0:.26,fused:0,solid:0};
  glassPatches.push(a)
  }
  let touch=clamp((b.y+b.r-line(b.x))/(b.r*2),0,1);
@@ -1042,7 +1082,7 @@ function sandHeat(){
  }
  glassPatches=glassPatches.filter(a=>a.T>24||a.fused>.01).slice(-45);
  let p=glassPatches.at(-1);
- if(p)notice((p.solid>.8?'Стекло':p.fused>.01?'Расплав кварца':p.water>0&&p.T>98?'Испарение воды':'Нагрев песка')+' · '+Math.round(p.T)+' °C')
+ if(p)notice((p.solid>.8?'Стекло':p.solid>.01?'Затвердевание стекла':p.fused>.01?'Расплав кварца':p.water>0&&p.T>98?'Испарение воды':'Нагрев песка')+' · '+Math.round(p.T)+' °C')
 }
 function drawGlass(){
  for(let p of glassPatches){
@@ -1079,7 +1119,7 @@ function burnCloth(){
  if(!l.lit[i])continue;
  l.burn[i]=Math.min(1,l.burn[i]+dt*(synthetic?.95:wool?.23:.44));
  if(rand()<.24&&embers.length<240)embers.push({x:l.reach[i]*W,y:base(j)+l.h[i],s:rand()-.5,r:synthetic?.047:.094,t:synthetic?.25:0});
- if(l.burn[i]>=1){l.lit[i]=0;if(!l.cuts.size)tearLayer(l,i)}
+ if(l.burn[i]>=1){l.lit[i]=0;tearLayer(l,Math.min(63,i))}
  active=fabrics[l.k][0]+' · '+(synthetic?'Плавление':'Горение')
  }
  used=used||l.burn.some(v=>v>=1);
@@ -1101,6 +1141,7 @@ function splash(b,speed,E){
  let radius=b.r*(.64+.53*shapeFactor);
  let a={x:b.x,y:line(b.x),t:0,r:radius,lift,drift:b.vx*.12,collapse:clamp(.27*Math.sqrt(size)*Math.sqrt(9.8/(grav.value/10)),.14,.66),jet:false,visc};
  wave(a.x,radius,Math.min(34,kick*1.72));
+ if(scene===6||scene===5&&drySand)return;
  if(!mode){
  ripples.push({x:b.x,start:time,amp:Math.min(.62,kick*.047)});
  if(ripples.length>9)ripples.shift()
