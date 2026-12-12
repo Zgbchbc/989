@@ -2,15 +2,15 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flux Lab — физическая песочница</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#080e18;color:#f3f7ff;font:14px system-ui;--a:#5ce2ff;--t:#123143}button,input{cursor:pointer;font:inherit;color:inherit}button{background:none;border:0;border-radius:10px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;transition:.15s}button:hover{background:#ffffff12}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}header,nav,.row,footer,section{display:flex;align-items:center}header{justify-content:space-between;padding:0 3%;height:76px;background:#0d131e;border-bottom:1px solid #222e40}strong{font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:9px}strong svg{width:34px;height:34px;color:var(--a);stroke-width:2.5}strong span{color:var(--a);margin-left:-5px}nav,section,aside,dialog{background:#111a28;border:1px solid #2a3648;border-radius:15px;padding:4px;color:#a8b7cc}nav{position:absolute;left:50%;transform:translateX(-50%)}nav button{padding:9px 22px}button.on{color:var(--a);background:var(--t);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 50%,transparent)}
-main{display:grid;grid-template-columns:1fr 315px;height:calc(100dvh - 76px);min-height:570px}article{position:relative;overflow:hidden}#scene{display:block;width:100%;height:100%;position:absolute;touch-action:none;cursor:crosshair}aside{margin:20px 20px 20px 0;padding:21px;align-self:center;box-shadow:0 18px 55px #0004;background:#101824}h2{font-size:17px;color:white;margin:0 0 16px}.items{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.items button{padding:8px 0;flex-direction:column;gap:4px;font-size:11px;border:1px solid #273449}.items canvas{width:42px;height:42px}label{display:block;margin:15px 0;font-size:13px}b{float:right;color:#eef6ff;font:13px monospace}input{width:100%;margin:12px 0 2px;height:5px;accent-color:var(--a)}hr{border:none;border-top:1px solid #293345;margin:19px 0}#drop{background:var(--a);color:#091725;width:100%;padding:13px}#drop:hover{filter:brightness(1.13)}footer{position:absolute;bottom:22px;left:50%;transform:translateX(-50%)}section{background:#0b1524ed;box-shadow:0 8px 30px #0005;color:white;white-space:nowrap}section button{padding:11px}#pause{background:var(--a);color:#0a1321}#speed{border-left:1px solid #ffffff24;border-radius:0;margin-left:4px;padding-inline:18px}#info{position:absolute;left:4%;top:23px;pointer-events:none;color:#a5b8d0;font-size:12px;line-height:2}#info em{font:600 11px system-ui;text-transform:uppercase;letter-spacing:1.5px;color:var(--a)}#info span{color:white;font:14px monospace}#hint{position:absolute;bottom:86px;text-align:center;width:100%;font-size:12px;text-shadow:0 1px 5px #000;pointer-events:none}dialog{padding:24px;width:min(410px,94%);line-height:1.65}dialog::backdrop{background:#0009}dialog button{background:var(--t);color:var(--a)}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#080e18;color:#f3f7ff;font:14px system-ui;--a:#5ce2ff;--t:#123143}button,input{cursor:pointer;font:inherit;color:inherit}button{background:none;border:0;border-radius:10px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;transition:.15s}button:hover{background:#ffffff12}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}header,nav,.row,footer,section{display:flex;align-items:center}header{justify-content:space-between;padding:0 3%;height:76px;background:#0d131e;border-bottom:1px solid #222e40}strong{font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:9px}strong svg{width:34px;height:34px;color:var(--a);stroke-width:2.5}strong span{color:var(--a);margin-left:-5px}nav,section,aside,dialog{background:#111a28;border:1px solid #2a3648;border-radius:15px;padding:4px;color:#a8b7cc}nav{position:absolute;left:50%;transform:translateX(-50%)}nav button{padding:9px 22px}button.on{color:var(--a);background:var(--t);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 50%,transparent)}
+main{display:grid;grid-template-columns:1fr 315px;height:calc(100dvh - 76px);min-height:570px}article{position:relative;overflow:hidden}#scene{display:block;width:100%;height:100%;position:absolute;touch-action:none;cursor:crosshair}aside{margin:20px 20px 20px 0;padding:21px;align-self:center;box-shadow:0 18px 55px #0004;background:#101824}h2{font-size:17px;color:white;margin:0 0 16px}.items{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.items button{padding:8px 0;flex-direction:column;gap:4px;font-size:10px;border:1px solid #273449}.items canvas{width:38px;height:42px}label{display:block;margin:15px 0;font-size:13px}b{float:right;color:#eef6ff;font:13px monospace}input{width:100%;margin:12px 0 2px;height:5px;accent-color:var(--a)}hr{border:none;border-top:1px solid #293345;margin:19px 0}#drop{background:var(--a);color:#091725;width:100%;padding:13px}#drop:hover{filter:brightness(1.13)}footer{position:absolute;bottom:22px;left:50%;transform:translateX(-50%)}section{background:#0b1524ed;box-shadow:0 8px 30px #0005;color:white;white-space:nowrap}section button{padding:11px}#pause{background:var(--a);color:#0a1321}#speed{border-left:1px solid #ffffff24;border-radius:0;margin-left:4px;padding-inline:18px}#info{position:absolute;left:4%;top:23px;pointer-events:none;color:#a5b8d0;font-size:12px;line-height:2}#info em{font:600 11px system-ui;text-transform:uppercase;letter-spacing:1.5px;color:var(--a)}#info span{color:white;font:14px monospace}#hint{position:absolute;bottom:86px;text-align:center;width:100%;font-size:12px;text-shadow:0 1px 5px #000;pointer-events:none}dialog{padding:24px;width:min(410px,94%);line-height:1.65}dialog::backdrop{background:#0009}dialog button{background:var(--t);color:var(--a)}
 @media(max-width:850px){header{height:60px}strong{font-size:18px}nav button{padding:9px}main{height:calc(100dvh - 60px);grid-template-columns:1fr 276px}aside{margin:8px;padding:12px}.row button{padding:6px}}
-@media(max-width:700px){header{height:96px;align-items:start;padding-top:7px}nav{top:46px;width:95%}nav button{flex:1;padding:6px;font-size:13px}main{display:block;height:auto}article{height:54dvh;min-height:350px}aside{margin:8px 12px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}aside h2,hr{display:none}.items,#drop{grid-column:span 2}.items button{flex-direction:row;padding:5px}.items canvas{width:27px;height:27px}label{margin:0;font-size:12px}b{font-size:11px}footer{bottom:9px}#hint{bottom:65px;font-size:11px}#info{top:8px;font-size:10px}#info span{font-size:11px}}
+@media(max-width:700px){header{height:96px;align-items:start;padding-top:7px}nav{top:46px;width:95%}nav button{flex:1;padding:6px;font-size:13px}main{display:block;height:auto}article{height:54dvh;min-height:350px}aside{margin:8px 12px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}aside h2,hr{display:none}.items,#drop{grid-column:span 2}.items button{flex-direction:column;padding:4px}.items canvas{width:27px;height:27px}label{margin:0;font-size:12px}b{font-size:11px}footer{bottom:9px}#hint{bottom:65px;font-size:11px}#info{top:8px;font-size:10px}#info span{font-size:11px}}
 </style>
 <header><strong><i data-i="0"></i>Flux<span>Lab</span></strong>
 <nav><button data-i="1">Вода</button><button data-i="2">Лава</button><button data-i="3">Ткань</button></nav>
 <div class="row"><button id="help" data-i="4" title="Управление"></button><button data-i="5" id="full" title="На весь экран"></button></div></header>
-<main><article><canvas id="scene"></canvas><div id="info"><em id="statusText"></em><br>Последний удар<br><span id="impact">— м/с · — Дж</span></div>
+<main><article><canvas id="scene"></canvas><div id="info"><em id="statusText"></em><br>Последний удар<br><span id="impact">— м/с · — Дж</span><br><span id="thermal"></span></div>
 <div id="hint">Перетащите шар и отпустите или нажмите на сцену</div>
 <footer><section><button id="pause" title="Пауза"></button><button id="step" title="Один кадр" data-i="8"></button><button id="reset" title="Очистить сцену" data-i="9"></button><button id="speed" title="Скорость симуляции">1×</button></section></footer></article>
 <aside><h2>Предмет</h2><div class="items"></div>
@@ -20,8 +20,9 @@ main{display:grid;grid-template-columns:1fr 315px;height:calc(100dvh - 76px);min
 <hr><h2>Физика</h2>
 <label>Гравитация<b></b><input type="range" min="10" max="200" value="98"></label>
 <label><span id="medium"></span><b></b><input type="range" min="0" max="100"></label>
+<label hidden id="extra"><span id="extraName"></span><b></b><input type="range" min="700" max="1700" step="10" value="1150"></label>
 <button id="drop" data-i="10">Сбросить шар</button></aside></main>
-<dialog id="guide"><h2>Как экспериментировать</h2>Нажмите над поверхностью для сброса. Потяните шар и отпустите в движении для броска. Можно вытянуть его обратно. Проведите по жидкости для волны или потяните ткань.<p>Материал и диаметр задают массу по плотности. Ползунком можно изменить её вручную для следующего шара. Высота измеряется от нижней точки до спокойной поверхности.</p>После удара слева видны скорость и кинетическая энергия. Пробел включает паузу, стрелка вниз сбрасывает шар. Пунктир отмечает следующий сброс. На сцене помещается до 40 шаров, затем самый старый исчезнет. Расчёт приближённый, без сопротивления воздуха и плавления.<p><button onclick="guide.close()">Понятно</button></p></dialog>
+<dialog id="guide"><h2>Как экспериментировать</h2>Нажмите над поверхностью для сброса. Потяните шар и отпустите в движении для броска. Можно вытянуть его обратно. Проведите по жидкости для волны или потяните ткань.<p>Материал и диаметр задают массу по плотности. Ползунком можно изменить её вручную для следующего шара. Высота измеряется от нижней точки до спокойной поверхности.</p>После удара слева видны скорость и кинетическая энергия. Пробел включает паузу, стрелка вниз сбрасывает шар. Пунктир отмечает следующий сброс. На сцене помещается до 40 шаров, затем самый старый исчезнет. Расчёт приближённый, без сопротивления воздуха. Нагрев ускорен. Светлый контур показывает шар под коркой лавы. В режиме лавы алюминий плавится при 660 °C, сталь при 1450 °C. Это условные пороги модели. Повысив температуру выше обычной для лавы, можно расплавить сталь. Натяжение и прочность ткани регулируются отдельно.<p><button onclick="guide.close()">Понятно</button></p></dialog>
 <script>
 const $=s=>document.querySelector(s),icons=[
 'M2 7Q5 3 12 6T22 5M2 13Q5 9 12 12T22 11M2 19Q5 15 12 18T22 17',
@@ -33,10 +34,10 @@ const $=s=>document.querySelector(s),icons=[
 'M9 6v12m6-12v12','M7 5l11 7-11 7Z','M5 5l10 7-10 7ZM19 5v14','M3 10a9 9 0 1 1 2 8M3 4v6h6','M12 3v13m-5-5 5 5 5-5M4 21h16'];
 const svg=i=>'<svg viewBox="0 0 24 24" '+(i===6?'style="stroke-width:4"':'')+'><path d="'+icons[i]+'"/></svg>';
 document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',svg(+e.dataset.i)));
-const c=$('#scene'),g=c.getContext('2d'),[diam,mass,height,grav,vis]=document.querySelectorAll('input'),tabs=document.querySelectorAll('nav button');
-const mats=[['Сталь',7850,'#ffffff','#758897','#172330'],['Дерево',650,'#ffdea5','#c87d39','#502611'],['Камень',2650,'#dad9d7','#756f6b','#302f34'],['Резина',950,'#ffacab','#ee424e','#640d27']];
+const c=$('#scene'),g=c.getContext('2d'),[diam,mass,height,grav,vis,extra]=document.querySelectorAll('input'),tabs=document.querySelectorAll('nav button');
+const mats=[['Сталь',7850,'#ffffff','#758897','#172330'],['Дерево',650,'#ffdea5','#c87d39','#502611'],['Камень',2650,'#dad9d7','#756f6b','#302f34'],['Резина',950,'#ffacab','#ee424e','#640d27'],['Алюм.',2700,'#ffffff','#d3dce6','#77818d']];
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),rand=Math.random,pi=Math.PI;
-let mode=0,mat=0,W,H,S,Y,N,u,v,balls=[],spray=[],rope=[],grab=null,time=0,paused=false,rate=1,aim=.5,level=0;
+let torn=-1,embers=[],mode=0,mat=0,W,H,S,Y,N,u,v,balls=[],spray=[],rope=[],grab=null,time=0,paused=false,rate=1,aim=.5,level=0;
 const radius=()=>diam.value/200,volume=r=>4*pi*r**3/3,density=()=>mode?2650:1000,idx=x=>clamp(Math.round(x*N/W),0,N),line=x=>u[idx(x)]-level;
 function sphere(ctx,x,y,r,k){
  ctx.save();ctx.translate(x,y);ctx.scale(r,r);ctx.beginPath();ctx.arc(0,0,1,0,7);ctx.clip();
@@ -50,20 +51,20 @@ mats.forEach(([name],i)=>{let b=document.createElement('button');b.innerHTML='<c
 function autoMass(){mass.value=Math.round(volume(radius())*mats[mat][1]);labels()}
 function labels(){
  Array.from($('.items').children).forEach((b,i)=>b.classList.toggle('on',i===mat));
- document.querySelectorAll('b').forEach((b,i)=>b.textContent=[diam.value+' см',mass.value+' кг',(height.value/100).toFixed(2)+' м',grav.value/10+' м/с²',vis.value+' %'][i])
+ document.querySelectorAll('b').forEach((b,i)=>b.textContent=[diam.value+' см',mass.value+' кг',(height.value/100).toFixed(2)+' м',grav.value/10+' м/с²',vis.value+' %',extra?.value+(mode===1?' °C':' %')][i])
 }
 document.querySelectorAll('input').forEach(e=>e.oninput=e===diam?autoMass:labels);
 function clearScene(){
- $('#hint').hidden=false;balls=[];spray=[];grab=null;level=0;aim=.5;u=new Float64Array(N+1);v=u.slice();rope=Array.from({length:61},(_,i)=>({x:i*W/60,y:0,px:i*W/60,py:0}));$('#impact').textContent='— м/с · — Дж'
+ torn=-1;embers=[];$('#thermal').textContent='';$('#hint').hidden=false;balls=[];spray=[];grab=null;level=0;aim=.5;u=new Float64Array(N+1);v=u.slice();rope=Array.from({length:61},(_,i)=>({x:i*W/60,y:0,px:i*W/60,py:0}));$('#impact').textContent='— м/с · — Дж'
 }
 function resize(){let prev=W,old=u,vel=v;let d=Math.min(devicePixelRatio,2);S=c.clientHeight/12;W=c.clientWidth/S;H=12;Y=7.6;N=Math.min(480,Math.ceil(c.clientWidth/3));c.width=c.clientWidth*d;c.height=c.clientHeight*d;g.setTransform(S*d,0,0,S*d,0,Y*S*d);
  if(!prev){clearScene();return}
  let k=W/prev;for(let b of balls)b.x*=k;for(let p of rope){p.x*=k;p.px*=k}
  u=new Float64Array(N+1);v=u.slice();for(let i=0;i<=N;i++){let j=Math.round(i*(old.length-1)/N);u[i]=old[j];v[i]=vel[j]}}
-function select(i){mode=i;tabs.forEach((b,j)=>b.classList.toggle('on',i===j));document.body.style.setProperty('--a',['#5ce2ff','#ff974f','#bfa1ff'][i]);document.body.style.setProperty('--t',['#123143','#41261f','#322550'][i]);$('#medium').textContent=i===2?'Натяжение':'Вязкость';vis.value=[6,85,55][i];labels();clearScene()}
+function select(i){mode=i;$('#extra').hidden=!i;$('#extraName').textContent=i===1?'Температура лавы':'Прочность';extra.min=i===1?700:1;extra.max=i===1?1700:100;extra.step=i===1?10:1;extra.value=i===1?1150:42;tabs.forEach((b,j)=>b.classList.toggle('on',i===j));document.body.style.setProperty('--a',['#5ce2ff','#ff974f','#bfa1ff'][i]);document.body.style.setProperty('--t',['#123143','#41261f','#322550'][i]);$('#medium').textContent=i===2?'Натяжение':'Вязкость';vis.value=[6,85,55][i];labels();clearScene()}
 tabs.forEach((b,i)=>b.onclick=()=>select(i));autoMass();resize();select(0);window.onresize=resize;
 function spawn(x,y){
- $('#hint').hidden=true;let r=radius(),b={x:clamp(x,r,W-r),y,r,m:+mass.value,k:mat,vx:0,vy:0,wet:false};if(balls.length>=40)balls.shift();balls.push(b);return b
+ $('#hint').hidden=true;let r=radius(),b={x:clamp(x,r,W-r),y,r,m:+mass.value,k:mat,temp:20,r0:r,m0:+mass.value,vx:0,vy:0,wet:false};if(balls.length>=40)balls.shift();balls.push(b);return b
 }
 function pause(p){paused=p;$('#pause').innerHTML=svg(p?7:6);$('#pause').title=p?'Продолжить':'Пауза';$('#statusText').textContent=p?'Ⅱ  Пауза':'●  Симуляция'}
 pause(false);$('#pause').onclick=()=>pause(!paused);$('#reset').onclick=clearScene;$('#speed').onclick=e=>{rate=rate===1?.25:rate===.25?.5:1;e.currentTarget.textContent=rate+'×'};
@@ -100,6 +101,10 @@ function fluid(b){
  return vol
 }
 function fabric(){
+ if(torn<0&&grab?.p){
+ let p=grab.p,x=rope.indexOf(p)*W/60;
+ if(Math.hypot(x-p.x,p.y)>1+extra.value*.04-vis.value*.005)tear(rope.indexOf(p))
+ }
  let tension=vis.value/100,L=W/60*(1+.2*(1-tension)**2);
  for(let i=1;i<60;i++){
  let p=rope[i];if(p===grab?.p)continue;
@@ -107,21 +112,28 @@ function fabric(){
  }
  for(let j=0;j<18;j++){
  for(let i=0;i<60;i++){
+ if(i===torn)continue;
  let a=rope[i],b=rope[i+1],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;
  let k=(1-L/d)*(.29+.21*tension);
  if(i&&a!==grab?.p){a.x+=dx*k;a.y+=dy*k}
  if(i<59&&b!==grab?.p){b.x-=dx*k;b.y-=dy*k}
  }
  for(let b of balls){
+ if(b.fell)continue;
+ if(torn>=0&&Math.abs(b.x-breakX)<b.r+W*.13){b.fell=true;continue}
  let contact=false;
  for(let i=0;i<60;i++){
+ if(i===torn)continue;
  let a=rope[i],p=rope[i+1],dx=p.x-a.x,dy=p.y-a.y;
  let t=clamp(((b.x-a.x)*dx+(b.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);
  let gap=b.y+b.r-a.y-t*dy;
  if(Math.abs(b.x-a.x-t*dx)>b.r||gap<=0)continue;
  gap-=b.r-Math.sqrt(Math.max(0,b.r*b.r-(b.x-a.x-t*dx)**2));if(gap<=0)continue;
  contact=true;
- if(!b.wet){hit(b,Math.hypot(b.vx,b.vy));b.wet=true}
+ if(!b.wet){
+ let speed=Math.hypot(b.vx,b.vy);hit(b,speed);b.wet=true;
+ if(torn<0&&b.m*speed*speed*.5>600+extra.value**2*9-vis.value*4){tear(i);b.fell=true;break}
+ }
  let k=b===grab?.b?0:60/(60+b.m),push=gap*(1-k);
  b.y-=gap*k;
  if(i&&a!==grab?.p)a.y+=push*(1-t);
@@ -132,7 +144,7 @@ function fabric(){
  }
  }
  for(let b of balls)if(b!==grab?.b&&b.y<b.free)b.vy=clamp((b.y-b.old)/dt,-12,12)*.97;
- for(let p of rope)p.y=clamp(p.y,-6,3.8)
+ for(let p of rope){p.y=clamp(p.y,-6,4.6);if(torn>=0)p.px+=(p.x-p.px)*.04}
 }
 function tick(){
  time+=dt;let mu=vis.value/100,vol=0;
@@ -158,6 +170,7 @@ function tick(){
  a.vx+=x*imp*k;a.vy+=y*imp*k;b.vx-=x*imp*(1-k);b.vy-=y*imp*(1-k)
  }}
  if(mode===2)fabric();
+ if(mode===1)heat();
  for(let b of balls){
  if(b.x<b.r||b.x>W-b.r){b.x=clamp(b.x,b.r,W-b.r);b.vx*=-.58}
  if(b.y>4.4-b.r){b.y=4.4-b.r;b.vy=-Math.abs(b.vy)*(b.k===3?.74:.18);b.vx*=.96}
@@ -170,20 +183,134 @@ function pos(e){let q=c.getBoundingClientRect();return [(e.clientX-q.left)/S,(e.
 c.onpointerdown=e=>{
  if(grab)return;c.setPointerCapture(e.pointerId);let [x,y]=pos(e);
  let b=balls.slice().reverse().find(b=>Math.hypot(x-b.x,y-b.y)<b.r+.17),p;
- if(!b&&mode===2)p=rope.slice(1,-1).find(p=>Math.hypot(p.x-x,p.y-y)<.32);
- if(!b&&!p&&(mode===2||y<line(x)-.1))b=spawn(x,clamp(y,-Y+radius(),mode===2?-.1:y));
+ if(!b&&mode===2)p=rope.slice(1,-1).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];if(p&&Math.hypot(p.x-x,p.y-y)>.48)p=null;
+ if(p)$('#hint').hidden=true;if(!b&&!p&&(mode===2||y<line(x)-.1))b=spawn(x,clamp(y,-Y+radius(),mode===2?-.1:y));
  if(!b&&!p)wave(x,.36,9);
  grab={b,p,x,y,t:e.timeStamp,id:e.pointerId};if(b)b.vx=b.vy=0
 };
 c.onpointermove=e=>{
  if(!grab||e.pointerId!==grab.id)return;
  let [x,y]=pos(e),d=Math.max(.012,(e.timeStamp-grab.t)/1000),{b,p}=grab;
- if(b){b.vx=clamp((x-grab.x)/d,-18,18);b.vy=clamp((y-grab.y)/d,-18,18);b.x=clamp(x,b.r,W-b.r);b.y=clamp(y,-Y+b.r,mode===2?0:4.4-b.r);aim=b.x/W}
+ if(b){if(y<0)b.fell=false;b.vx=clamp((x-grab.x)/d,-18,18);b.vy=clamp((y-grab.y)/d,-18,18);b.x=clamp(x,b.r,W-b.r);b.y=clamp(y,-Y+b.r,mode===2?0:4.4-b.r);aim=b.x/W}
  else if(p){p.px=p.x=clamp(x,0,W);p.py=p.y=clamp(y,-4,3)}
  else wave(x,.32,clamp((y-grab.y)*12,-6,6)+.4);
  Object.assign(grab,{x,y,t:e.timeStamp})
 };
 c.onpointerup=c.onpointercancel=e=>{if(grab?.id===e.pointerId){let b=grab.b;if(b&&e.timeStamp-grab.t>90)b.vx=b.vy=0;grab=null}};
+
+let breakX=0;
+function tear(i){
+ torn=clamp(i,1,58);let p=rope[torn],q=rope[torn+1];breakX=p.x;
+ p.px+=.14;q.px-=.14;
+ $('#thermal').textContent='Ткань порвалась · ↺ для замены';
+ if(grab?.p)grab=null
+}
+function heat(){
+ let msg='';
+ for(let b of balls){
+ let contact=clamp((b.y+b.r-line(b.x))/(2*b.r),0,1),hot=contact>0;
+ let rate=(.12/b.r)**.65*12/Math.cbrt(b.m);
+ b.temp+=((hot?+extra.value:20)-b.temp)*(hot?Math.sqrt(contact)*rate:.25)*dt;
+ let limit=[1450,270,1300,220,660][b.k],burn=b.k===1||b.k===3;
+ let state=hot?'Нагрев':'Остывание';
+ if(b.temp>=limit){
+ state=burn?'Горение':'Плавление';
+ b.r-=dt*(burn?.038:.026)*Math.min(2,1+(b.temp-limit)/500);
+ b.m=b.m0*(Math.max(0,b.r)/b.r0)**3;
+ if(burn&&rand()<.55)embers.push({x:b.x+(rand()-.5)*b.r,y:b.y-b.r*.6,t:0,r:b.r*.6,s:rand()-.5})
+ }
+ if(b.r<.018){b.gone=true;state=burn?'Сгорело':'Расплавлено';if(grab?.b===b)grab=null}
+ if(b.temp>21||hot)msg=mats[b.k][0]+' · '+Math.round(b.temp)+' °C · '+state
+ }
+ balls=balls.filter(b=>!b.gone);
+ if(msg&&$('#thermal').textContent!==msg)$('#thermal').textContent=msg;
+ for(let e of embers){e.t+=dt;e.y-=dt*1.7;e.x+=dt*e.s}
+ embers=embers.filter(e=>e.t<1.6)
+}
+function glow(x,y,r,color){
+ let z=g.createRadialGradient(x,y,0,x,y,r);z.addColorStop(0,color);z.addColorStop(1,'#ff440000');
+ g.fillStyle=z;g.fillRect(x-r,y-r,r*2,r*2)
+}
+function drawHeat(){
+ for(let b of balls){
+ let burn=b.k===1||b.k===3;
+ if(b.temp>150){
+ g.globalAlpha=clamp((b.temp-150)/600,0,1);dot(b.x,b.y,b.r,burn?'#201517':b.temp>1100?'#ffbf57':'#ef4522');
+ if(!burn)glow(b.x,b.y,b.r*2.7,'#ff5e00cc');g.globalAlpha=1
+ }}
+ for(let e of embers){
+ if(e.t>.44){g.globalAlpha=.35*(1-e.t/1.6);dot(e.x,e.y,e.r*(1+e.t), '#63565b');g.globalAlpha=1}
+ else{glow(e.x,e.y,e.r*2,'#ff7400');dot(e.x,e.y,e.r*(1-e.t*2),e.t<.15?'#fff092':'#ff6600')}
+ }
+}
+
+let crust,field,paint,lastPaint=-1;
+function makeRock(){
+ let n=512,f=new Float32Array(n*n),noise=Float32Array.from({length:65536},rand);
+ function noise2(x,y,s){
+ x*=s;y*=s;
+ let i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j;
+ a*=a*(3-2*a);b*=b*(3-2*b);
+ let m=s-1,l=i&m,r=(i+1)&m,t=(j&m)*256,z=((j+1)&m)*256;
+ return (noise[t+l]*(1-a)+noise[t+r]*a)*(1-b)+(noise[z+l]*(1-a)+noise[z+r]*a)*b
+ }
+ for(let i=0;i<n*n;i++){
+ let x=i%n/n,y=(i>>9)/n;
+ let a=x+.11*noise2(x,y,4)+.018*noise2(x,y,32),b=y+.14*noise2(x,y,4)+.017*noise2(y,x,16);
+ let v=.66*noise2(a,b,8)+.22*noise2(a,b,16)+.09*noise2(a,b,32)+.03*noise2(x,y,128);
+ f[i]=Math.abs(v-.5)*7+rand()*.055
+ }
+ field=new Uint8ClampedArray(n*n*4);
+ for(let i=0;i<n*n;i++){
+ let v=f[i],j=i*4,light=clamp(1-v*1.95,0,1),rim=clamp((f[(i+514)&262143]-v)*4,-.8,1);
+ let rough=29+rand()*18+rim*24;
+ field[j]=rough+320*Math.sqrt(light)+Math.max(0,.8-v)*52;
+ field[j+1]=rough*.64+234*light**2;
+ field[j+2]=rough*.68+93*light**6;field[j+3]=255
+ }
+ crust=document.createElement('canvas');crust.width=640;crust.height=240;
+ paint=crust.getContext('2d').createImageData(640,240)
+}
+function lavaSurface(back){
+ if(!field)makeRock();
+ if(lastPaint<0||time-lastPaint>1/30){
+ lastPaint=time;let pixels=new Uint32Array(paint.data.buffer),rock=new Uint32Array(field.buffer);
+ for(let j=0;j<240;j++){
+ let t=j/240,scale=1/(.4+t),z=480*scale,dy=time*6+z,dx=256+12*Math.sin(z*.04+time*.6)+time*3;
+ for(let i=0;i<640;i++){
+ let x=(i-320)*scale*W*.13+dx,y=dy+6*Math.sin(x*.036+time*.44);
+ pixels[j*640+i]=rock[((y&511)<<9)+(x&511)]
+ }}
+ crust.getContext('2d').putImageData(paint,0,0)
+ }
+ if(back){
+ g.fillStyle=gradient(-3-level,.5-level,['#ff360000','#ff4b004f','#ff6d00']);g.fillRect(0,-3-level,W,3.5);
+ for(let i=0;i<42;i++){
+ let x=randFixed(i*7)*W+.14*Math.sin(i+time),y=(randFixed(i*3)*4+time*(.28+randFixed(i)*.45))%4;
+ g.globalAlpha=1-y*.25;dot(x,-y-level,.009+.019*randFixed(i),'#ffb341');g.globalAlpha=1
+ }}
+ let count=Math.min(N,240);
+ for(let i=0;i<count;i++){
+ let x=i*W/count,y=line(x)+.044*Math.sin(x*3+time)+.019*Math.sin(x*7-time);
+ let split=80;
+ if(back)g.drawImage(crust,i*640/count,0,640/count,split,x,y-.98,W/count+1/S,1.01);
+ else g.drawImage(crust,i*640/count,split,640/count,240-split,x,y,W/count+1/S,4.6-y)
+ }
+ if(back){g.fillStyle=gradient(-1.3-level,.4-level,['#ff4c0033','#fa590013','#ff650000']);g.fillRect(0,-1.3-level,W,1.7)}
+ else{
+ g.fillStyle=gradient(-level,4.4,['#ff640029','#f530000d','#15060a55']);g.fillRect(0,-level,W,4.4+level);
+ for(let b of balls)if(Math.abs(b.y-line(b.x))<b.r+.25)glow(b.x,line(b.x),b.r+1,'#ffb431bb');
+ // Thermal silhouettes show objects below the opaque crust.
+ for(let b of balls){
+ if(b.y<line(b.x)+b.r*.75)continue;
+ let hot=clamp(b.temp/1450,0,1);
+ g.globalAlpha=.83;dot(b.x,b.y,b.r,'#270f12');
+ g.globalAlpha=.25+.75*hot;glow(b.x,b.y,b.r*2.6,hot>.8?'#fff082':'#ff6200');
+ g.beginPath();g.arc(b.x,b.y,b.r,0,7);stroke('#fff7bd',1.5/S);g.globalAlpha=1
+ }
+ for(let p of spray){glow(p.x,p.y,p.r*3,'#ff4b00');dot(p.x,p.y,p.r,'#ffdd62')}
+ }
+}
 
 function stroke(col,w=1/S){g.lineWidth=w;g.strokeStyle=col;g.stroke()}
 function path(x,y,X,Z,col,w){g.beginPath();g.moveTo(x,y);g.lineTo(X,Z);stroke(col,w)}
@@ -205,10 +332,10 @@ function draw(){
  g.fillStyle=a;g.textAlign='center';g.fillText(mass.value+' кг',x,y-radius()-.25)
  }
  if(grab?.b){let b=grab.b;g.fillStyle=a;g.textAlign='center';g.fillText(b.m+' кг · '+Math.max(0,-b.y-b.r).toFixed(2)+' м',clamp(b.x,1.9,W-1.9),Math.max(-7.15,b.y-b.r-.3))}
- for(let b of balls)sphere(g,b.x,b.y,b.r,b.k);
- if(mode===2){
+ if(lava)lavaSurface(true);for(let b of balls)sphere(g,b.x,b.y,b.r,b.k);
+ if(lava){drawHeat();lavaSurface(false)}else if(mode===2){
  for(let j=25;j>=0;j--){
- g.beginPath();rope.forEach((p,i)=>g.lineTo(p.x,p.y+j*.023+.04*Math.sin(i*.45+time)*j/25));
+ g.beginPath();rope.forEach((p,i)=>(i===torn+1?g.moveTo.bind(g):g.lineTo.bind(g))(p.x,p.y+j*.023+.04*Math.sin(i*.45+time)*j/25));
  stroke(j===0||j===25?a:'hsl(256 65% '+(46+12*Math.sin(j*.24))+'%)',j===0?.06:.032)
  }
  rope.forEach(p=>path(p.x,p.y,p.x,p.y+.575,'#e3dbff32'));
